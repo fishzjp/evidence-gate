@@ -1,0 +1,9 @@
+# Keep GitHub Actions pinned to their latest patch SHA.
+# (SHAs in workflows are pinned for supply-chain safety; Dependabot updates
+#  them and keeps the version comment in sync.)
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
