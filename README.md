@@ -3,6 +3,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/fishzjp/evidence-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/fishzjp/evidence-gate/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/fishzjp/evidence-gate/badge)](https://scorecard.dev/viewer/?uri=github%2Ffishzjp%2Fevidence-gate)
 [![Skills](https://skills.sh/b/fishzjp/evidence-gate)](https://www.skills.sh/fishzjp/evidence-gate/evidence-gate)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
