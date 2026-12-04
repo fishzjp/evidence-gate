@@ -128,6 +128,31 @@ check("line label with url host",
                      "https://docs.example.com/guide"}),
       "doc@docs.example.com")
 
+# --- SSRF guard (D15): host_is_public / fetch_url -------------------------------
+# Literal IPs and localhost only — no DNS-dependent positives in the suite.
+check("guard loopback v4 blocked", gc.host_is_public("127.0.0.1"), False)
+check("guard private v4 blocked", gc.host_is_public("10.0.0.1"), False)
+check("guard rfc1918 blocked", gc.host_is_public("192.168.1.1"), False)
+check("guard link-local metadata blocked",
+      gc.host_is_public("169.254.169.254"), False)
+check("guard localhost blocked", gc.host_is_public("localhost"), False)
+check("guard invalid literal blocked", gc.host_is_public("999.999.999.999"),
+      False)
+check("guard empty host blocked", gc.host_is_public(""), False)
+check("guard public literal allowed", gc.host_is_public("8.8.8.8"), True)
+# fetch_url rejects before any connection is attempted (deterministic, no
+# network): non-public hosts, bad schemes, offline short-circuit.
+check("fetch blocks loopback", gc.fetch_url("http://127.0.0.1:9/x", False),
+      None)
+check("fetch blocks metadata ip",
+      gc.fetch_url("http://169.254.169.254/latest/meta-data/", False), None)
+check("fetch blocks file scheme", gc.fetch_url("file:///etc/passwd", False),
+      None)
+check("fetch blocks ftp scheme", gc.fetch_url("ftp://8.8.8.8/x", False),
+      None)
+check("fetch offline short-circuit", gc.fetch_url("https://8.8.8.8/x", True),
+      None)
+
 # --- runner --------------------------------------------------------------------
 def main() -> int:
     failed = [c for c in CHECKS if not c[1]]

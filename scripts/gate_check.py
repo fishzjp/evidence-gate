@@ -113,18 +113,21 @@ resolved, downgrades the item to indirect — citing is not supporting.
 """
 import hashlib
 import html as html_lib
+import ipaddress
 import json
 import math
 import re
+import socket
 import subprocess  # noqa: F401  (kept for future tool bridges)
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
-__version__ = "3.0.0"
+__version__ = "3.0.1"
 DEFAULT_LOG = ".evidence-gate-log.jsonl"
 DEFAULT_OVERRIDES = ".evidence-gate-calibration.json"
 MIN_CAL_N = 10          # min known outcomes before a wording cap is emitted
@@ -381,21 +384,64 @@ def extract_anchor(detail: str, anchor_field):
     return None
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Disable urllib's auto-follow so every redirect hop is host-checked."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None  # a non-None return would auto-follow; None raises HTTPError
+
+
+def host_is_public(host: str) -> bool:
+    """SSRF guard: True iff host resolves only to global (public) IPs.
+
+    Fail-closed: unresolvable hosts and any private, loopback, link-local,
+    or otherwise non-global address count as not public. Residual gap
+    (documented in ARCHITECTURE.md): DNS rebinding between this check and
+    the fetch is not mitigated here."""
+    try:
+        infos = socket.getaddrinfo(host, None)
+        addrs = [ipaddress.ip_address(info[4][0]) for info in infos]
+    except (OSError, ValueError):
+        return False
+    return bool(addrs) and all(ip.is_global for ip in addrs)
+
+
 def fetch_url(url: str, offline: bool):
-    """Fetch URL text (tags stripped). Returns None when offline/failed."""
+    """Fetch URL text (tags stripped). Returns None when offline/failed.
+
+    SSRF guard: only http(s) URLs on public hosts are contacted.
+    Redirects are followed manually (max 3 hops) with the same
+    scheme + public-host check on every hop. Any guard failure returns
+    None, which routes the anchor into the caller's existing
+    attested/unresolved downgrade path (no decision-semantics change)."""
     if offline:
         return None
-    try:
+    opener = urllib.request.build_opener(_NoRedirect)
+    current, text = url, None
+    for _ in range(4):  # initial fetch + up to 3 redirect hops
+        parts = urlsplit(current)
+        if (parts.scheme not in ("http", "https") or not parts.hostname
+                or not host_is_public(parts.hostname)):
+            return None
         req = urllib.request.Request(
-            url, headers={"User-Agent": f"evidence-gate/{__version__}"})
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            raw = resp.read(200_000).decode("utf-8", errors="replace")
-        text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw,
-                      flags=re.IGNORECASE | re.DOTALL)
-        text = re.sub(r"<[^>]+>", " ", text)
-        return html_lib.unescape(text)
-    except Exception:
+            current, headers={"User-Agent": f"evidence-gate/{__version__}"})
+        try:
+            with opener.open(req, timeout=6) as resp:
+                text = resp.read(200_000).decode("utf-8", errors="replace")
+                break
+        except urllib.error.HTTPError as e:
+            loc = e.headers.get("Location") if 300 <= e.code < 400 else None
+            if not loc:
+                return None
+            current = urljoin(current, loc)
+        except Exception:
+            return None
+    if text is None:
         return None
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text,
+                  flags=re.IGNORECASE | re.DOTALL)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return html_lib.unescape(text)
 
 
 def read_local(path: str):

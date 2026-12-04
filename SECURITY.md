@@ -12,8 +12,11 @@ Evidence Gate 是**本地运行的开源 Skill / CLI 工具**：
 
 1. **网络出口**：当闸门输入中包含 URL 锚点且未加 `--offline` 时，
    `gate_check.py` 会抓取该 URL（只读 GET，6 秒超时，UA 标识
-   `evidence-gate/<version>`）。在受限网络或处理不可信输入时请使用
-   `--offline`（URL 锚点将走 attestation 通道，不发起请求）。
+   `evidence-gate/<version>`）。v3.0.1 起仅限公网主机：主机名解析含
+   私网 / 环回 / 链路本地地址或不可解析时不发起任何连接（锚点按
+   不可抓取处理，走 attestation 通道）；重定向逐跳复检（≤3 跳）。
+   在受限网络或处理不可信输入时仍请使用 `--offline`（完全不发起
+   请求）。
 2. **日志含结论内容**：默认在项目根目录写 `.evidence-gate-log.jsonl`，
    记录过闸结论原文。**不要把该文件提交进仓库**（已列入 .gitignore）；
    结论中若含敏感信息（内部域名、客户数据），注意日志的访问范围。

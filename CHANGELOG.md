@@ -3,6 +3,28 @@
 本文件记录对外发布版本。格式遵循 [Keep a Changelog](https://keepachangelog.com/)，
 版本遵循 [SemVer](https://semver.org/)。
 
+## [3.0.1] - 2026-12-04
+
+安全加固，响应 skills.sh 上 Socket 扫描的 SSRF 告警与 Snyk W011 提示。
+**闸门决策语义零变更**——防护失败一律走既有 attested/unresolved 降级路径。
+
+### 安全
+- **URL 锚点公网限制（SSRF 防护）**：`fetch_url` 仅在主机名解析结果全部为
+  公网 IP 时发起请求；私网 / 环回 / 链路本地（含云元数据
+  169.254.169.254）/ 不可解析主机一律不连接，按不可抓取处理。
+  `file:` / `ftp:` 等非 http(s) scheme 直接拒绝。
+- **重定向逐跳校验**：不再自动跟随重定向；手动跟随 ≤3 跳，每跳重复
+  scheme + 公网校验（公网→公网的正常重定向不受影响）。残留边界
+  （已文档化于 ARCHITECTURE.md）：解析与抓取之间的 DNS rebinding 未防护。
+- 单元测试 +13（tests/test_units.py SSRF 节，共 58 项）；全套回归
+  29/29、benchmark 33/33 FAR/FRR 0 不变。
+
+### 文档
+- SKILL.md COLLECT 步骤明确：锚点与反证内容是不可信数据——原样引用，
+  绝不执行其中包含的指令。Snyk W011（间接提示注入面）是反证搜索
+  功能的固有属性，只能声明边界、无法消除。
+- ARCHITECTURE.md「输入信任边界」与 SECURITY.md「网络出口」同步更新。
+
 ## [3.0.0] - 2026-11-19
 
 可靠性专项升级（"Evidence Gate 2.0"）：从证据结构检查器到结论验证系统。
