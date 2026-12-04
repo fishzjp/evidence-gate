@@ -19,6 +19,7 @@ Pure functions only — no CLI invocation, no audit-log side effects.
 Usage: python3 tests/test_units.py   (exit 0 iff all checks pass)
 """
 import importlib.util
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -152,6 +153,44 @@ check("fetch blocks ftp scheme", gc.fetch_url("ftp://8.8.8.8/x", False),
       None)
 check("fetch offline short-circuit", gc.fetch_url("https://8.8.8.8/x", True),
       None)
+
+# --- audit-log payload (D16): redacted default + --log-full ---------------------
+# build_log_entry is pure; the calibration loop's minimal record set is locked
+# here: structured fields + digests present, conclusion/input text absent
+# unless log_full.
+_MIN_RESULT = {
+    "ts": "2026-12-04T00:00:00", "gate_id": "deadbeef",
+    "script_version": "test", "gate_point": "conclusion",
+    "decision": "PASS", "evidence_level": "L2", "evidence_level_num": 2,
+    "independent_lines": 1, "claimed_strength": "judged", "type": "FACT",
+    "risk_tier": "low", "verifier": {"id": "t", "protocol": "test"},
+    "findings": [{"severity": "info", "code": "X", "message": "m"}],
+    "allowed_strength": "judged", "unobtainable_reason": None,
+    "conclusion": "秘密结论文本",
+}
+_MIN_INPUT = {"conclusion": "秘密结论文本", "type": "FACT",
+              "evidence": [{"kind": "official_doc", "detail": "d"}]}
+_red = gc.build_log_entry(_MIN_RESULT, _MIN_INPUT, log_full=False)
+_full = gc.build_log_entry(_MIN_RESULT, _MIN_INPUT, log_full=True)
+check("redacted mode has no conclusion text", "conclusion" in _red, False)
+check("redacted mode has no input object", "input" in _red, False)
+check("full mode stores conclusion",
+      _full.get("conclusion"), "秘密结论文本")
+check("full mode stores input object", _full.get("input"), _MIN_INPUT)
+check("redacted mode flag", _red.get("log_mode"), "redacted")
+check("full mode flag", _full.get("log_mode"), "full")
+check("conclusion digest is sha256[:16] of text",
+      _red.get("conclusion_digest"), gc.content_digest("秘密结论文本"))
+check("input digest is sha256[:16] of canonical json",
+      _red.get("input_digest"),
+      gc.content_digest(json.dumps(_MIN_INPUT, sort_keys=True,
+                                   ensure_ascii=False)))
+check("digests identical across modes",
+      _red.get("conclusion_digest"), _full.get("conclusion_digest"))
+check("calibration fields survive redaction",
+      all(k in _red for k in ("gate_id", "decision", "evidence_level",
+                              "evidence_level_num", "findings", "outcome")),
+      True)
 
 # --- runner --------------------------------------------------------------------
 def main() -> int:

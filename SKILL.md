@@ -1,6 +1,6 @@
 ---
 name: evidence-gate
-version: 3.0.1
+version: 3.1.0
 description: Use when about to state or deliver any key conclusion — facts, causal explanations, verification/success claims ("verified", "fixed", "it works"), data-quality or benchmark judgments, environment-cleanliness claims, estimates, or absolute statements (100%, 全部, 一定, guaranteed) — and before closing tickets, sending final reports, or executing irreversible actions (deploy, delete, send, merge, purchase). Also use when evidence looks thin, one-sided, correlated (same-origin reposts), outdated for a "current" claim, or comes only from code reading/memory; when "independent" verification might be the same model checking itself; when tests pass but coverage is unclear; when a citation might not actually support the claim (quote exists but numbers disagree); or when verification ran in a possibly contaminated environment or the wrong channel (reasoning about machine-checkable claims).
 ---
 
@@ -263,8 +263,10 @@ the replayable audit trail.
 
 Every gate run is appended (JSONL) to `.evidence-gate-log.jsonl` in the
 project root unless `--no-log`, with a `gate_id`, the decision, and the
-evidence level. Close the loop once you learn whether the conclusion was
-actually right:
+evidence level. The log is **redacted by default**: structured metadata and
+content digests only — no conclusion or evidence text. Pass `--log-full`
+when you want a specific run's full input stored for human audit. Close the
+loop once you learn whether the conclusion was actually right:
 
 ```bash
 python3 scripts/gate_check.py --mark-outcome <gate_id> correct|incorrect|unknown

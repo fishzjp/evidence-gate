@@ -21,8 +21,9 @@ Agent 即将输出一条重要结论时，先核对这条结论背后的证据�
 它不靠提示词里的"请认真检查"起作用，而是把要求落成可执行的机制：Agent
 为每条关键结论填写一份结构化证据清单，判定脚本 `gate_check.py` 对清单做
 机械核查，输出五类决策之一，并给出允许的措辞上限。脚本是纯 Python 标准库
-实现，没有第三方依赖，单次运行约 70 毫秒；每次运行都会写入审计日志，事后
-可以回标结论的对错，从而统计各个证据等级的真实准确率。
+实现，没有第三方依赖，单次运行约 70 毫秒；每次运行都会向审计日志写入结构化
+元数据（默认脱敏：只记摘要不记结论原文），事后可以回标结论的对错，从而统计
+各个证据等级的真实准确率。
 
 > Evidence Gate 是验证与质量控制机制，不是正确性证明器。它能降低
 > "未经验证的错误结论流入最终输出"的风险，但不能保证结论一定正确。
@@ -297,8 +298,9 @@ v2 的四个机制之上，v3 新增五个（每条都有防误伤正例）：
 - **不可逆动作前置闸门（G3）。** 加上 `--gate-point pre-action` 运行时，
   低/中风险自动升为高风险（高/极高保持不变）；任何"不会中断"类 works
   声明都必须实际演练过（works 门槛降到 possibly）。
-- **审计与校准回路。** 每次运行都追加一条 JSONL 日志（含逐线账本
-  ledger：锚点/通道/来源层级/日期/塌缩关系）。事后用 `--mark-outcome`
+- **审计与校准回路。** 每次运行都追加一条 JSONL 日志——默认脱敏（结构化
+  元数据 + 内容摘要，不含结论或证据原文；`--log-full` 模式额外记录完整输入
+  及逐线账本 ledger：锚点/通道/来源层级/日期/塌缩关系）。事后用 `--mark-outcome`
   回标对错，用 `--calibration` 统计各等级真实准确率（v3 附 Wilson 置信
   区间、单调性检查、风险-覆盖曲线、弃权 P/R、错误归因），`--emit-overrides`
   可把校准结果变成强制措辞上限。v3 移除了启发式 confidence 字段——
@@ -335,6 +337,7 @@ python3 scripts/gate_check.py <input.json>          # 人类可读结果
 ... | python3 scripts/gate_check.py --offline -     # 不抓取 URL（离线或敏感网络）
 python3 scripts/gate_check.py --no-log ...          # 一次性运行，不写日志
 python3 scripts/gate_check.py --log PATH ...        # 指定日志文件
+python3 scripts/gate_check.py --log-full ...        # 日志记录完整输入（默认脱敏：仅元数据+摘要）
 python3 scripts/gate_check.py --mark-outcome <gate_id> correct|incorrect|unknown  # 校准回标
 python3 scripts/gate_check.py --calibration         # 各等级真实准确率（含 Wilson CI）
 python3 scripts/gate_check.py --calibration --emit-overrides  # 校准→强制措辞上限

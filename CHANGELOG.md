@@ -3,6 +3,29 @@
 本文件记录对外发布版本。格式遵循 [Keep a Changelog](https://keepachangelog.com/)，
 版本遵循 [SemVer](https://semver.org/)。
 
+## [3.1.0] - 2026-12-04
+
+审计日志默认脱敏（响应 skills.sh 扫描对"默认全量日志"的关注点，技术债 D16）。
+**闸门决策语义零变更**——校准闭环（`--mark-outcome` / `--calibration` /
+`--emit-overrides`）只消费结构化元数据，功能完整不受影响。
+
+### 变更
+- **日志默认 REDACTED**：`.evidence-gate-log.jsonl` 不再默认写入结论原文与
+  输入对象；改为结构化元数据（决策、等级、findings 代码、gate_id 等）+
+  结论/输入的 SHA-256 摘要前缀（`conclusion_digest` / `input_digest`）+
+  `log_mode` 标记。最小记录集经代码核查确认：校准循环读取的字段全部保留。
+- **`--log-full`**：按次显式记录完整 conclusion + input，用于人工审计回放
+  （含逐行 ledger：anchor / channel / tier / dates / 塌缩关系）。
+- **文本输出新增 Gate ID**：人类可读输出此前不显示 gate_id，无法回标；
+  现于 Decision 行下方打印并附 `--mark-outcome` 用法提示。
+
+### 文档
+- SECURITY.md 审计日志一节重写（脱敏默认 + `--log-full` 边界）；
+  ARCHITECTURE.md 信任边界同步；README / SKILL.md /
+  references/gate-input-schema.md 旗标表更新。
+- 已知损失（如实声明）：默认模式下"抓取了哪个 URL、引了哪条锚点"不再入日志
+  ——这正是脱敏的语义；需要逐行核查的运行请用 `--log-full`。
+
 ## [3.0.1] - 2026-12-04
 
 安全加固，响应 skills.sh 上 Socket 扫描的 SSRF 告警与 Snyk W011 提示。

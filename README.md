@@ -25,9 +25,10 @@ requirement into a mechanism: the agent fills a structured evidence record
 for each key conclusion, the adjudication script `gate_check.py` mechanically
 checks that record, emits one of five decisions, and states the allowed
 wording ceiling. The script is pure Python stdlib — zero third-party
-dependencies, ~70 ms per run — and every run appends to an audit log that
-can be back-labeled with ground-truth outcomes, yielding measured real-world
-accuracy per evidence level.
+dependencies, ~70 ms per run — and every run appends structured metadata
+(content digests, no conclusion text by default) to an audit log that
+can be back-labeled with ground-truth outcomes, yielding measured
+real-world accuracy per evidence level.
 
 > Evidence Gate is a verification and quality-control mechanism, not a
 > correctness prover. It reduces the risk of unverified wrong conclusions
@@ -351,8 +352,10 @@ prevent false rejections):
   `--gate-point pre-action` escalates low/medium risk to high (high/extreme
   unchanged) and requires any "works / won't break" claim to have been
   actually exercised (works floor drops to possibly).
-- **Audit and calibration loop.** Every run appends a JSONL log line
-  (including a per-line ledger: anchor / channel / source tier / dates /
+- **Audit and calibration loop.** Every run appends a JSONL log line —
+  redacted by default (structured metadata + content digests, no
+  conclusion or evidence text; `--log-full` additionally stores the full
+  input with its per-line ledger: anchor / channel / source tier / dates /
   collapse relations). Back-label outcomes later with `--mark-outcome`,
   measure per-level real accuracy with `--calibration` (v3 adds Wilson
   CIs, monotonicity checks, a risk-coverage curve, abstention P/R, and
@@ -393,6 +396,7 @@ python3 scripts/gate_check.py <input.json>          # human-readable result
 ... | python3 scripts/gate_check.py --offline -     # never fetch URLs (offline / sensitive networks)
 python3 scripts/gate_check.py --no-log ...          # one-off run, no audit log
 python3 scripts/gate_check.py --log PATH ...        # custom log location
+python3 scripts/gate_check.py --log-full ...        # log full input (default: redacted metadata + digests)
 python3 scripts/gate_check.py --mark-outcome <gate_id> correct|incorrect|unknown  # back-label outcome
 python3 scripts/gate_check.py --calibration         # per-level real accuracy (Wilson CI)
 python3 scripts/gate_check.py --calibration --emit-overrides  # calibration → enforced wording caps

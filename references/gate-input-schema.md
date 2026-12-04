@@ -22,6 +22,9 @@ python3 scripts/gate_check.py gate-input.json     # human-readable
                                                   # deterministic, CI-safe)
 --no-log                                          # skip audit log (ephemeral)
 --log <path>                                      # per-project log location
+--log-full                                        # store full conclusion/input in the
+                                                  # log (default: redacted metadata
+                                                  # + digests only)
 --mark-outcome <gate_id> correct|incorrect|unknown
 --calibration                                     # per-level accuracy table
 ```

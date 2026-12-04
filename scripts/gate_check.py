@@ -52,8 +52,13 @@ Usage:
     gate_check.py --mark-outcome ID correct|incorrect|unknown [--log P]
     gate_check.py --calibration [--emit-overrides] [--log P]
 
-Flags: --json  --log PATH  --no-log  --offline
+Flags: --json  --log PATH  --no-log  --offline  --log-full
        --gate-point conclusion|pre-action
+
+Audit log (default .evidence-gate-log.jsonl): REDACTED by default —
+structured metadata + content digests only, no conclusion or evidence
+text (v3.1.0). The calibration loop needs nothing more. Pass --log-full
+to additionally store the full conclusion and input for human audit.
 
 Exit codes:
       0  PASS / PASS_WITH_CAVEAT
@@ -127,7 +132,7 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-__version__ = "3.0.1"
+__version__ = "3.1.0"
 DEFAULT_LOG = ".evidence-gate-log.jsonl"
 DEFAULT_OVERRIDES = ".evidence-gate-calibration.json"
 MIN_CAL_N = 10          # min known outcomes before a wording cap is emitted
@@ -513,7 +518,7 @@ def die_input(msg: str):
 
 def parse_args(argv):
     opts = {"json": False, "no_log": False, "offline": False,
-            "gate_point": "conclusion", "log": DEFAULT_LOG,
+            "log_full": False, "gate_point": "conclusion", "log": DEFAULT_LOG,
             "mark_outcome": None, "calibration": False, "emit_overrides": False,
             "file": "-"}
     i = 1
@@ -523,6 +528,8 @@ def parse_args(argv):
             opts["json"] = True
         elif a == "--no-log":
             opts["no_log"] = True
+        elif a == "--log-full":
+            opts["log_full"] = True
         elif a == "--offline":
             opts["offline"] = True
         elif a == "--gate-point":
@@ -666,6 +673,41 @@ def validate(data: dict):
 
 def log_path(opts) -> Path:
     return Path(opts["log"])
+
+
+def content_digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def build_log_entry(result: dict, data: dict, log_full: bool) -> dict:
+    """Audit-log record. REDACTED by default (v3.1.0): structured metadata
+    plus content digests only — never the conclusion or evidence text.
+    The calibration loop consumes nothing more (gate_id, decision,
+    evidence_level(_num), findings codes, outcome). --log-full additionally
+    stores the full conclusion and input for human audit of a specific run."""
+    entry = {
+        "ts": result["ts"], "gate_id": result["gate_id"],
+        "script_version": result["script_version"],
+        "gate_point": result["gate_point"],
+        "decision": result["decision"],
+        "evidence_level": result["evidence_level"],
+        "evidence_level_num": result["evidence_level_num"],
+        "independent_lines": result["independent_lines"],
+        "claimed_strength": result["claimed_strength"], "type": result["type"],
+        "risk_tier": result["risk_tier"], "verifier": result["verifier"],
+        "findings": [f["code"] for f in result["findings"]],
+        "allowed_strength": result["allowed_strength"],
+        "unobtainable_reason": result["unobtainable_reason"],
+        "log_mode": "full" if log_full else "redacted",
+        "conclusion_digest": content_digest(result["conclusion"]),
+        "input_digest": content_digest(
+            json.dumps(data, sort_keys=True, ensure_ascii=False)),
+        "outcome": None,
+    }
+    if log_full:
+        entry["conclusion"] = result["conclusion"]
+        entry["input"] = data
+    return entry
 
 
 def append_log(opts, entry: dict):
@@ -1714,6 +1756,8 @@ def render_text(r: dict) -> str:
     for f in r["findings"]:
         lines.append(f"  [{f['severity']}] {f['code']}: {f['message']}")
     lines.append(f"Decision: {r['decision']}  (exit {DECISION_EXIT[r['decision']]})")
+    lines.append(f"Gate ID: {r['gate_id']}  (back-label: gate_check.py "
+                 "--mark-outcome " + r['gate_id'] + " correct|incorrect)")
     lines.append(f"Reason:\n  {r['reason']}")
     lines.append(f"Allowed wording: {r['allowed_wording']}")
     lines.append(f"Calibration: {r['calibration_note']}")
@@ -1745,19 +1789,7 @@ def main():
     result["gate_id"] = hashlib.sha1(
         (ts + "|" + result["conclusion"]).encode("utf-8")).hexdigest()[:8]
     result["script_version"] = __version__
-    append_log(opts, {
-        "ts": ts, "gate_id": result["gate_id"],
-        "script_version": __version__, "gate_point": opts["gate_point"],
-        "decision": result["decision"], "evidence_level": result["evidence_level"],
-        "evidence_level_num": result["evidence_level_num"],
-        "independent_lines": result["independent_lines"],
-        "claimed_strength": result["claimed_strength"], "type": result["type"],
-        "risk_tier": result["risk_tier"], "verifier": result["verifier"],
-        "findings": [f["code"] for f in result["findings"]],
-        "allowed_strength": result["allowed_strength"],
-        "unobtainable_reason": result["unobtainable_reason"],
-        "conclusion": result["conclusion"], "outcome": None, "input": data,
-    })
+    append_log(opts, build_log_entry(result, data, opts["log_full"]))
     if opts["json"]:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

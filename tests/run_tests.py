@@ -180,6 +180,31 @@ def run_cli_checks() -> list:
         ok, gate_id = False, None
         entries = []
     checks.append(("audit log entry (gate_id+decision)", ok, gate_id))
+    # 1b. default log is REDACTED: structured metadata + digests, no content
+    try:
+        last = entries[-1]
+        ok = (last.get("log_mode") == "redacted"
+              and "conclusion" not in last and "input" not in last
+              and bool(last.get("conclusion_digest"))
+              and bool(last.get("input_digest")))
+        detail = f"log_mode={last.get('log_mode')}, digests present"
+    except Exception as exc:
+        ok, detail = False, str(exc)
+    checks.append(("default log redacted (no conclusion/input, digests)", ok, detail))
+    # 1c. --log-full stores the full content
+    subprocess.run(base + ["--json", "--log", log, "--log-full", "-"],
+                   input=json.dumps(inp, ensure_ascii=False),
+                   capture_output=True, text=True, cwd=TESTS_DIR.parent)
+    try:
+        entries = [json.loads(l) for l in Path(log).read_text().splitlines() if l.strip()]
+        last = entries[-1]
+        ok = (last.get("log_mode") == "full"
+              and last.get("conclusion") == inp["conclusion"]
+              and isinstance(last.get("input"), dict))
+        detail = f"log_mode={last.get('log_mode')}, conclusion stored"
+    except Exception as exc:
+        ok, detail = False, str(exc)
+    checks.append(("--log-full stores conclusion+input", ok, detail))
     # 2. mark-outcome updates the entry
     if gate_id:
         subprocess.run(base + ["--mark-outcome", gate_id, "correct", "--log", log],
