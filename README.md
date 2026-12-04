@@ -564,6 +564,7 @@ evidence-gate/
 │   └── legacy/           # v2.0.0 adjudicator snapshot (A/B baseline)
 ├── tests/                # Regression cases (incl. paraphrase-invariance) + unit tests + skill validation
 ├── INTEGRATIONS.md       # Hook / guardrail recipes: Claude Code Stop+PreToolUse, Agents SDK
+├── ROADMAP.md            # Public 30/90/180-day plan (targets, not commitments)
 └── .claude-plugin/       # Claude Code plugin manifests (marketplace + plugin)
 ```
 

@@ -472,6 +472,7 @@ evidence-gate/
 │   └── legacy/           # v2.0.0 判定器快照（A/B 基线）
 ├── tests/                # 回归用例（含改写不变性）+ 单元测试 + skill 校验
 ├── INTEGRATIONS.md       # Hook / guardrail 配方：Claude Code Stop+PreToolUse、Agents SDK
+├── ROADMAP.md            # 公开 30/90/180 天计划（目标而非承诺）
 └── .claude-plugin/       # Claude Code 插件清单（marketplace + plugin manifest）
 ```
 
