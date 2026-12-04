@@ -11,5 +11,10 @@ __pycache__/
 tests/TEST-REPORT.md
 benchmark/RESULTS-local.md
 
+# Internal strategy docs (audit, debt register, baselines, competitive
+# intelligence, worklog) — deliberately kept out of the public repo; the
+# public-facing roadmap lives in ROADMAP.md at the repo root.
+docs/
+
 # OS
 .DS_Store
