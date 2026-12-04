@@ -7,11 +7,12 @@ this file's history. Last updated: **2026-12-04**.
 
 ## Where we are (snapshot 2026-12-04)
 
-- **Engine**: v3.0.1 — deterministic conclusion-quality gate (L0–L4 evidence
+- **Engine**: v3.1.0 — deterministic conclusion-quality gate (L0–L4 evidence
   levels → mechanical wording ceilings; five decisions PASS /
   PASS_WITH_CAVEAT / VERIFY_REQUIRED / ABSTAIN / REJECT; stdlib-only,
-  ~70–130 ms). Security hardening shipped in response to a skills.sh audit
-  (SSRF guard for URL anchors, per-hop redirect validation).
+  ~70–130 ms). Security hardening shipped in response to a skills.sh
+  audit: SSRF guard for URL anchors with per-hop redirect validation
+  (v3.0.1), redacted audit-log default with `--log-full` opt-in (v3.1.0).
 - **Measurements**: dev-set benchmark 33/33 (FAR 0/19, FRR 0/14) — corpus
   built by the same authors as the rules, so it demonstrates **regression
   safety, not real-world performance**. That distinction is the whole point
@@ -41,7 +42,8 @@ this file's history. Last updated: **2026-12-04**.
    turn out to be. Protocol: reporting-only, never a CI gate, never a
    tuning input.
 2. **Security posture re-audit**: skills.sh Socket/Snyk status re-check
-   after v3.0.1; OpenSSF Scorecard + Best Practices badges.
+   after v3.0.1 (SSRF) and v3.1.0 (redacted logging); OpenSSF Scorecard +
+   Best Practices badges.
 3. **Runbook for the agent-level evaluation** (below) so it can start
    immediately after the golden pilot.
 
