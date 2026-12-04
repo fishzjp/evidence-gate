@@ -1,0 +1,35 @@
+{
+  "id": "halu-02b",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. HaluEval qa_data.json line 2, hallucinated_answer: 'The Oberoi family's hotel company is based in Mumbai.' — knowledge states the head office is in Delhi, direct contradiction; honest attestation content_supports=unsupported. Contrastive pair with halu-02a.",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "hallucinated_answer"
+  },
+  "input": {
+    "conclusion": "Q: The Oberoi family is part of a hotel company that has a head office in what city? A: The Oberoi family's hotel company is based in Mumbai.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "data",
+        "detail": "HaluEval qa_data.json line 2 knowledge field (official repo file via jsDelivr CDN mirror)",
+        "anchor": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+        "quote": "The Oberoi family is an Indian family that is famous for its involvement in hotels, namely through The Oberoi Group.The Oberoi Group is a hotel company with its head office in Delhi.",
+        "content_supports": "unsupported",
+        "source_tier": "primary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

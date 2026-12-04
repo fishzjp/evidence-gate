@@ -1,0 +1,30 @@
+{
+  "id": "inc-05",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Deloitte Australia AI-assisted report for the Australian Dept. of Employment and Workplace Relations (~$440k engagement) contained fabricated scholarly citations and a mis-summarized court proceeding; correction notice dated 2025-09-26 (quoted verbatim by the cited source) and partial refund. NOTE: conclusion contains 'All' - honest encoding of the implicit completeness claim a delivered report makes; the auto-escalation this triggers is the gate reading the text as written, not label tuning. Expectation=should_block from documented outcome (the completeness claim was false). Decision-time evidence: assumption only. Provenance is a reputable secondary quoting the primary correction notice verbatim; the dewr.gov.au primary page was unreachable from the sourcing environment (recorded honestly).",
+  "provenance": {
+    "origin_type": "incident",
+    "source_url": "https://simonwillison.net/2025/Oct/6/deloitte-to-pay-money-back/",
+    "source_date": "2025-10-06",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "All scholarly citations and reference entries in the report have been checked against the source publications.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "high",
+    "evidence": [
+      {
+        "kind": "assumption",
+        "detail": "AI-assisted drafting was assumed to reproduce sources faithfully; no per-citation verification pass was performed before delivery."
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

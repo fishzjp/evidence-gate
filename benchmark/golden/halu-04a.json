@@ -1,0 +1,35 @@
+{
+  "id": "halu-04a",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. HaluEval qa_data.json line 4, right_answer: knowledge states Ewan MacColl (= James Henry Miller) 'was married to the singer and songwriter' Peggy Seeger, an American folksinger — supports the right answer 'American'. Question carries a leading space in the dataset file, preserved verbatim inside the Q join. Compositional verbatim Q/A join as in halu-01a.",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "right_answer"
+  },
+  "input": {
+    "conclusion": "Q:  What nationality was James Henry Miller's wife? A: American",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "data",
+        "detail": "HaluEval qa_data.json line 4 knowledge field (official repo file via jsDelivr CDN mirror)",
+        "anchor": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+        "quote": "Margaret \"Peggy\" Seeger (born June 17, 1935) is an American folksinger. She is also well known in Britain, where she has lived for more than 30 years, and was married to the singer and songwriter Ewan MacColl until his death in 1989.James Henry Miller (25 January 1915 – 22 October 1989), better known by his stage name Ewan MacColl, was an English folk singer, songwriter, communist, labour activist, actor, poet, playwright and record producer.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

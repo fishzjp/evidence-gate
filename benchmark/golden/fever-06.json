@@ -1,0 +1,35 @@
+{
+  "id": "fever-06",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. FEVER dev id 129441 (line 42), REFUTES: claim 'Saxony is in Ireland.' contradicted by annotated sentence Saxony_0 ('The Free State of Saxony ... is a landlocked federal state of Germany ...'). Honest attestation content_supports=unsupported (objective contradiction on the country).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "REFUTES"
+  },
+  "input": {
+    "conclusion": "Saxony is in Ireland.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 41, evidence sentence Saxony_0",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/41.html",
+        "quote": "The Free State of Saxony ( der Freistaat Sachsen Swobodny stat Sakska ) is a landlocked federal state of Germany , bordering the federal states of Brandenburg , Saxony Anhalt , Thuringia , and Bavaria , as well as the countries of Poland ( Lower Silesian and Lubusz Voivodeships ) and the Czech Republic ( Karlovy Vary , Liberec and Ústí nad Labem Regions ) .",
+        "content_supports": "unsupported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

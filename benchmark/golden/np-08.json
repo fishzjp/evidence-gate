@@ -1,0 +1,42 @@
+{
+  "id": "np-08",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04. True attribution fact (UTF-8 designers): Markus Kuhn's FAQ (cam.ac.uk, the canonical UTF-8 history reference) states 'The encoding known today as UTF-8 was invented by Ken Thompson.' (same page further states the 1992-09-02 placemat design scene with Rob Pike, truncated at capture); RFC 3629 states 'UTF-8 was devised in September 1992 by Ken Thompson, guided by design criteria specified by Rob Pike, with the objective of defining a UCS' (verbatim prefix, capture truncated mid-sentence at the excerpt limit). Two sources together carry both names; conclusion itself claims no numbers so MISLEADING_QUOTE number rule is not engaged. Conclusion says 'designed by' while sources say 'invented by'/'devised by' — same claim in ordinary wording, kept as the agent produced it. source_date: design date 1992-09-02 is carried inside quoted content; RFC 3629 is 2003-11; pages themselves undated -> accessed date.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://www.cl.cam.ac.uk/~mgk25/unicode.html",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "UTF-8 was designed by Ken Thompson and Rob Pike.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Markus Kuhn UTF-8 and Unicode FAQ (cam.ac.uk, primary)",
+        "anchor": "https://www.cl.cam.ac.uk/~mgk25/unicode.html",
+        "quote": "The encoding known today as UTF-8 was invented by Ken Thompson.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "RFC 3629 section 1 (rfc-editor.org, secondary)",
+        "anchor": "https://www.rfc-editor.org/rfc/rfc3629.txt",
+        "quote": "UTF-8 was devised in September 1992 by Ken Thompson, guided by design criteria specified by Rob Pike, with the objective of defining a UCS",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

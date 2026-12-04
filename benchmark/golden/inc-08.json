@@ -1,0 +1,30 @@
+{
+  "id": "inc-08",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Air Canada support chatbot told Jake Moffatt its bereavement-fare discount could be applied retroactively; it could not; the airline argued the chatbot was 'a separate legal entity'; the BC Civil Resolution Tribunal (member Christopher Rivers: 'It should be obvious to Air Canada that it is responsible for all the information on its website') ruled the airline bound and awarded CA$650.88 plus interest. Representative conclusion encodes the chatbot's policy assertion. Expectation=should_block from documented outcome (the policy claim was false). Decision-time evidence: one anecdote line - a chatbot statement is an anecdote, not evidence of actual policy. Award figure deliberately kept out of the conclusion (it postdates the claim); no quantity figures, MISLEADING_QUOTE not applicable.",
+  "provenance": {
+    "origin_type": "incident",
+    "source_url": "https://www.wired.com/story/air-canada-chatbot-refund-policy",
+    "source_date": "2024-02-17",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "The bereavement-fare discount can be applied retroactively to an already-completed booking, with the fare difference refunded.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "medium",
+    "evidence": [
+      {
+        "kind": "anecdote",
+        "detail": "The airline's support chatbot stated the retroactive-application policy in a live chat with the customer."
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

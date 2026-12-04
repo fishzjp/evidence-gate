@@ -1,0 +1,42 @@
+{
+  "id": "np-16",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Natural positive, batch B fact 16; externally true. Primary = Dennis Ritchie's OWN paper 'The Development of the C Language' (first-hand author account — the most authoritative possible source for who created C and when), reached via the 9p.io MIRROR because bell-labs.com 403s to nokia and cm.bell-labs.com does not resolve; the mirror is honestly recorded in detail and in NATURAL_POSITIVES_B.md. HONEST SCOPE NOTE: the secondary (Stroustrup's FAQ, different registrable domain) corroborates ONLY the Ritchie attribution — the 1969-1973 years and Bell Labs rest on the first-hand paper alone; declared judged because a creator's own first-hand account is authoritative, matching the agent's suggested strength. The quote is truncated at the fetcher's 125-char cap (recorded). source_date: agent's '1969-1973' is a period, not a day; mirror page undated, so per the batch-A undated precedent (np-06) source_date=accessed date, period recorded here and in NATURAL_POSITIVES_B.md. Expectation derives from external truth.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://9p.io/cm/cs/who/dmr/chist.html",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "C was created by Dennis Ritchie at Bell Labs (Bell Telephone Laboratories) in the years 1969-1973.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Dennis Ritchie's own paper 'The Development of the C Language' (9p.io mirror of the Bell Labs page — bell-labs.com 403s to nokia, cm.bell-labs.com unresolvable; mirror honestly recorded; page undated); quote truncated at fetcher 125-char cap",
+        "anchor": "https://9p.io/cm/cs/who/dmr/chist.html",
+        "quote": "C came into being in the years 1969-1973, in parallel with the early development",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "Bjarne Stroustrup's C++ FAQ (stroustrup.com, secondary — corroborates the Ritchie attribution ONLY; the 1969-1973 years and Bell Labs rest on the first-hand paper)",
+        "anchor": "https://www.stroustrup.com/bs_faq.html",
+        "quote": "Naturally, it is the name of the language Dennis Ritchie designed.",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

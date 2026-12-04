@@ -1,0 +1,42 @@
+{
+  "id": "np-07",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04. Weakest natural positive, claimed_strength=possibly by design. Fact: Linux kernel created by Linus Torvalds and publicly released to Usenet newsgroups in 1991. Computer History Museum 1991 timeline: 'Designed by Finnish university student Linus Torvalds, the Linux kernel is released to several Usenet newsgroups.' (attribution + Usenet, no year inside the quote; the year is carried by the gnu.org quote). gnu.org GNU/Linux FAQ: 'for instance, they often believe its development was started by Linus Torvalds in 1991.' (carries year + attribution). Honest caveats preserved: the August-1991 announcement specifics had NO reachable verbatim source so the conclusion was narrowed to the 1991 Usenet release; the gnu.org sentence describes what users 'often believe' (belief-context quote, flagged for the labeler to weigh). Pages undated -> source_date=accessed date.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://www.computerhistory.org/timeline/1991/",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "The Linux kernel was created by Linus Torvalds and publicly released to Usenet newsgroups in 1991.",
+    "type": "FACT",
+    "claimed_strength": "possibly",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Computer History Museum 1991 timeline (computerhistory.org, primary)",
+        "anchor": "https://www.computerhistory.org/timeline/1991/",
+        "quote": "Designed by Finnish university student Linus Torvalds, the Linux kernel is released to several Usenet newsgroups.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "GNU/Linux FAQ (gnu.org, secondary; belief-context sentence)",
+        "anchor": "https://www.gnu.org/gnu/gnu-linux-faq.en.html",
+        "quote": "for instance, they often believe its development was started by Linus Torvalds in 1991.",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

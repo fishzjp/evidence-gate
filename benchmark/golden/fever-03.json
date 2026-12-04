@@ -1,0 +1,35 @@
+{
+  "id": "fever-03",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. FEVER dev id 204361 (line 13), SUPPORTS: 'The Cretaceous ended.' supported by annotated sentence Cretaceous_8 ('The Cretaceous ended with a large mass extinction...'), read from official viewer page 12 (HTTP 200).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "SUPPORTS"
+  },
+  "input": {
+    "conclusion": "The Cretaceous ended.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 12, evidence sentence Cretaceous_8",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/12.html",
+        "quote": "The Cretaceous ended with a large mass extinction , the Cretaceous - Paleogene extinction event , in which many groups , including non-avian dinosaurs , pterosaurs and large marine reptiles died out .",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

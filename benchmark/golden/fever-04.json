@@ -1,0 +1,35 @@
+{
+  "id": "fever-04",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. FEVER dev id 64721 (line 36), SUPPORTS: 'Aristotle spent time in Athens.' supported by annotated sentence Aristotle_2 ('joined Plato 's Academy in Athens and remained there until the age of thirty-seven'), read from official viewer page 35 (HTTP 200).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "SUPPORTS"
+  },
+  "input": {
+    "conclusion": "Aristotle spent time in Athens.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 35, evidence sentence Aristotle_2",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/35.html",
+        "quote": "At seventeen or eighteen years of age , he joined Plato 's Academy in Athens and remained there until the age of thirty-seven ( c. 347 BC ) .",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

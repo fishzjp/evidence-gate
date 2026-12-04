@@ -1,0 +1,42 @@
+{
+  "id": "np-15",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Natural positive, batch B fact 15; externally true. STRENGTH DOWNGRADED from the sourcing agent's 'judged' to 'possibly': no official Google page is reachable (go.dev/doc/history and opensource.googleblog.com connect-timeout, recorded), so the only independent line is a same-day TechCrunch article (secondary journalism) plus an HN AGGREGATOR record (never independent) — single third-party line maps to possibly, consistent with facts 12/13. Quote is the verbatim page title; the body fragment verbatim-confirmed during fetch ('Google has just announced the release of a new, open sourced programming language called') is recorded in NATURAL_POSITIVES_B.md notes, not upgraded into the quote field. source_date from the byline (4:38 PM PST, November 10, 2009) verified during fetch. Honest caveat: the title quote does not carry the date. Expectation derives from external truth.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://techcrunch.com/2009/11/10/googles-go-a-new-programming-language-thats-python-meets-c/",
+    "source_date": "2009-11-10",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "Google publicly announced the Go programming language on November 10, 2009.",
+    "type": "FACT",
+    "claimed_strength": "possibly",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "TechCrunch same-day article 2009-11-10 (techcrunch.com, secondary journalism; byline 4:38 PM PST November 10, 2009; official go.dev/googleblog pages unreachable, recorded in NATURAL_POSITIVES_B.md); verbatim page title",
+        "anchor": "https://techcrunch.com/2009/11/10/googles-go-a-new-programming-language-thats-python-meets-c/",
+        "quote": "Google's Go: A New Programming Language That's Python Meets C++",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      },
+      {
+        "kind": "observation",
+        "detail": "HN Algolia aggregator record 'The Go Programming Language' pointing at golang.org — aggregator, never an independent line",
+        "anchor": "https://hn.algolia.com/api/v1/search?query=%22The%20Go%20Programming%20Language%22&tags=story",
+        "quote": "The Go Programming Language",
+        "content_supports": "supported",
+        "source_tier": "aggregator"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

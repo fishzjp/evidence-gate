@@ -1,0 +1,42 @@
+{
+  "id": "np-14",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Natural positive, batch B fact 14; externally true. Two independent lines: Somasegar's Microsoft announcement post (learn.microsoft.com archive, primary first-hand vendor announcement, ms.date 2012-10-01 — self-dated page, hence source_date) and a same-day TechCrunch article (secondary; chosen as the independent second source because learn.microsoft.com and devblogs.microsoft.com share the microsoft.com registrable-domain family). HONEST SCOPE DOWNGRADE of the fact's wording: the original candidate said 'v0.8', but no reachable source contains '0.8' verbatim (devblogs announcing-typescript-0-8 is 404; GitHub repo created_at 2014 is a migration artifact), so the conclusion omits the version number — recorded in NATURAL_POSITIVES_B.md. Honest caveat: neither quote carries the date string; dates rest on ms.date/publication metadata verified during fetch. Expectation derives from external truth.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://learn.microsoft.com/en-us/archive/blogs/somasegar/typescript-javascript-development-at-application-scale",
+    "source_date": "2012-10-01",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "TypeScript was first released by Microsoft in October 2012.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Somasegar's Microsoft announcement post (learn.microsoft.com archive, primary first-hand vendor announcement; ms.date 2012-10-01; en-dash verbatim as fetched)",
+        "anchor": "https://learn.microsoft.com/en-us/archive/blogs/somasegar/typescript-javascript-development-at-application-scale",
+        "quote": "Today, we're introducing a new programming language that solves a very specific problem – getting JavaScript development to scale. That language is TypeScript.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "TechCrunch same-day article 2012-10-01 (techcrunch.com, secondary; independent second source because learn.microsoft.com/devblogs.microsoft.com share the microsoft.com domain family)",
+        "anchor": "https://techcrunch.com/2012/10/01/microsoft-previews-new-javascript-like-programming-language-typescript/",
+        "quote": "Today Microsoft released a developer preview of TypeScript, a new JavaScript-like programming language that is translated into JavaScript",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

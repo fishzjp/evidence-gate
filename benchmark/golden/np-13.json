@@ -1,0 +1,34 @@
+{
+  "id": "np-13",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Natural positive, batch B fact 13; externally true. SINGLE-SOURCE honest downgrade to 'possibly' per the sourcing agent: only reachable source is a History.com overview (secondary popular-media reference; published 2011-06-13, 'Last Updated August 17, 2026' — self-dated page, hence source_date is the page date). The quote carries 'March 1889' plus the contemporary 'nearly 1,000 feet' height claim. Scope honesty: the quote supports the March 1889 inauguration (揭幕); the May 1889 public opening was NOT verbatim-verified and is deliberately absent from the conclusion. All second-source attempts failed (toureiffel.fr/.paris, britannica, unesco, loc.gov all 403; paris.fr 404; timeouts — full list in NATURAL_POSITIVES_B.md). Expectation derives from external truth, not engine behavior.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://www.history.com/topics/landmarks/eiffel-tower",
+    "source_date": "2026-08-17",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "The Eiffel Tower was inaugurated in March 1889.",
+    "type": "FACT",
+    "claimed_strength": "possibly",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "History.com Eiffel Tower overview (history.com, secondary popular-media reference; published 2011-06-13, 'Last Updated August 17, 2026'); SINGLE SOURCE, all second-source attempts failed and are recorded",
+        "anchor": "https://www.history.com/topics/landmarks/eiffel-tower",
+        "quote": "which at its inauguration in March 1889 stood nearly 1,000 feet high and was the tallest structure in the world",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

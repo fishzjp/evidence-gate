@@ -1,0 +1,35 @@
+{
+  "id": "fever-08",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. FEVER dev id 43608 (line 58), REFUTES: claim 'Magic Johnson was a tap dancer.' contradicted by annotated sentence Magic_Johnson_0 ('Earvin \" Magic \" Johnson Jr. ... is an American retired professional basketball player...'). Honest attestation content_supports=unsupported (objective contradiction on profession).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "REFUTES"
+  },
+  "input": {
+    "conclusion": "Magic Johnson was a tap dancer.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 57, evidence sentence Magic_Johnson_0",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/57.html",
+        "quote": "Earvin \" Magic \" Johnson Jr. ( born August 14 , 1959 ) is an American retired professional basketball player and current president of basketball operations of the Los Angeles Lakers of the National Basketball Association ( NBA ) .",
+        "content_supports": "unsupported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

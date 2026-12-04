@@ -1,0 +1,42 @@
+{
+  "id": "np-11",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Natural positive, batch B fact 11; externally true. Two independent lines by registrable domain (cern vs w3.org): home.cern is CERN's own institutional account of its own history (primary tier by artifact nature — first-hand institution); w3.org hosts Berners-Lee's ORIGINAL March 1989 proposal 'Information Management: A Proposal' (primary artifact, republished by W3C) whose date line carries the month. Tier mapping follows artifact nature, which differs from the sourcing agent's list order roles (list role vs epistemic tier are different axes; recorded here deliberately). The home.cern quote carries the year but not the month; the month comes from the proposal page itself. source_date: agent's '1989-03' fails the corpus's day-precision schema; per the batch-A undated/month-precision precedent (np-06) source_date=accessed date, historical month recorded here and in NATURAL_POSITIVES_B.md. info.cern.ch cert expired (CERT_HAS_EXPIRED), recorded. Expectation derives from external truth.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://home.cern/science/computing/the-birth-of-the-web/",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "Tim Berners-Lee proposed the World Wide Web at CERN in March 1989.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "CERN official account of the birth of the web (home.cern, primary — CERN's own institutional account of its own history; carries year, not month)",
+        "anchor": "https://home.cern/science/computing/the-birth-of-the-web/",
+        "quote": "Tim Berners-Lee, a British scientist, invented the World Wide Web (WWW) in 1989, while working at CERN.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "Berners-Lee's original March 1989 proposal 'Information Management: A Proposal' republished by W3C (w3.org, primary artifact; date line sits under the verbatim title and 'Tim Berners-Lee, CERN' author heading)",
+        "anchor": "https://www.w3.org/History/1989/proposal.html",
+        "quote": "March 1989, May 1990",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

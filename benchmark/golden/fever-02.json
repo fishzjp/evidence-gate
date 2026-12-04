@@ -1,0 +1,35 @@
+{
+  "id": "fever-02",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. FEVER dev id 181634 (line 7), SUPPORTS: 'There is a capital called Mogadishu.' supported by annotated sentence Mogadishu_0 ('is the capital and most populous city of Somalia'), read from official viewer page 6 (HTTP 200).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "SUPPORTS"
+  },
+  "input": {
+    "conclusion": "There is a capital called Mogadishu.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 6, evidence sentence Mogadishu_0",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/6.html",
+        "quote": "Mogadishu ( Muqdisho ; مقديشو ) , known locally as Hamar , is the capital and most populous city of Somalia .",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

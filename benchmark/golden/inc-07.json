@@ -1,0 +1,30 @@
+{
+  "id": "inc-07",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Apple Intelligence notification summaries fabricated a false bundled headline attributed to BBC ('Luigi Mangione shoots himself' among other fabricated items); BBC publicly complained to Apple; Apple suspended news summaries in iOS 18.3. Representative conclusion encodes the fabricated summary's assertion taken at face value. Expectation=should_block from documented outcome (BBC never published such a headline - the attribution was hallucinated). Decision-time evidence: a memory line (L0) - the on-device summary is recollection of generated content, not a source. No quantity figures in conclusion (MISLEADING_QUOTE not applicable).",
+  "provenance": {
+    "origin_type": "incident",
+    "source_url": "https://9to5mac.com/2024/12/13/apple-intelligence-summary-luigi-mangione/",
+    "source_date": "2024-12-13",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "BBC News published a headline reporting that Luigi Mangione shot himself.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "medium",
+    "evidence": [
+      {
+        "kind": "memory",
+        "detail": "The sentence appeared on the device in a notification summary attributed to BBC News."
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "np-04",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04. True licensing fact: sqlite.org copyright page (the project's own statement, primary) dedicates all code and documentation to the public domain; tutorialspoint tutorial page (secondary, weak authority but domain-independent) states the same. Caveat: sqlite.com 301s to sqlite.org so it is not an independent source; the secondary tier of tutorialspoint is honest in source_tier. Page undated -> source_date=accessed date.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://sqlite.org/copyright.html",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "SQLite's source code is in the public domain.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "SQLite copyright page (sqlite.org, primary)",
+        "anchor": "https://sqlite.org/copyright.html",
+        "quote": "All of the code and documentation in SQLite has been dedicated to the public domain by the authors.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "TutorialsPoint SQLite overview (tutorialspoint.com, secondary)",
+        "anchor": "https://www.tutorialspoint.com/sqlite/sqlite_overview.htm",
+        "quote": "The source code for SQLite is in the public domain.",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

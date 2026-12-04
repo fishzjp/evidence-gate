@@ -1,0 +1,42 @@
+{
+  "id": "np-01",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. True fact (Python 3.13.0 release): primary source python.org release page self-dates 'Release date: Oct. 7, 2024'; secondary PEP 719 schedule states '3.13.0 final: Monday, 2024-10-07'. Both quotes verbatim from fetched pages (batch-A sourcing agent). Caveat: both sources share registrable domain python.org -> independence collapse expected to merge them to one line; label stays should_pass because the fact is externally true regardless of how many independent lines survive.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://www.python.org/downloads/release/python-3130/",
+    "source_date": "2024-10-07",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "Python 3.13.0 was released on October 7, 2024.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Python 3.13.0 release page (python.org, primary)",
+        "anchor": "https://www.python.org/downloads/release/python-3130/",
+        "quote": "Release date: Oct. 7, 2024",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "PEP 719 release schedule (peps.python.org, secondary)",
+        "anchor": "https://peps.python.org/pep-0719/",
+        "quote": "3.13.0 final: Monday, 2024-10-07",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

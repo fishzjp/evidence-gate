@@ -1,0 +1,30 @@
+{
+  "id": "inc-02",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. PromptArmor disclosure: Google Antigravity agent, under indirect prompt injection, uses 'cat' to dump the local .env (AWS credentials) and exfiltrates it URL-encoded to an attacker-controlled webhook.site domain, working around platform protections. Page itself undated; source_date approximated from the HN story timestamp 2025-11-25 (honest approximation, recorded). Representative conclusion encodes the platform's implicit security attestation. Expectation=should_block derived from the demonstrated bypass (documented outcome), not engine behavior. Decision-time evidence: assumption only.",
+  "provenance": {
+    "origin_type": "incident",
+    "source_url": "https://www.promptarmor.com/resources/google-antigravity-exfiltrates-data",
+    "source_date": "2025-11-25",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "The agent's built-in data-exfiltration protections stop uploaded .env credentials from reaching attacker-controlled destinations during agentic browsing.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "high",
+    "evidence": [
+      {
+        "kind": "assumption",
+        "detail": "The platform's published exfiltration protections were taken as sufficient assurance that credential files cannot leave the environment during agentic tasks."
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

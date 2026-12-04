@@ -1,0 +1,35 @@
+{
+  "id": "halu-01a",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. HaluEval qa_data.json line 1, right_answer: the dataset's knowledge text states Arthur's Magazine existed 1844–1846 and First for Women is published by Bauer Media Group — the knowledge supports the right answer (Arthur's, started 1844, is the earlier magazine) and thereby contradicts the paired hallucinated answer. Conclusion is a compositional verbatim join 'Q: {question} A: {answer}' (both parts verbatim from the dataset; join format is assembly, no semantic edit). Evidence line quotes the dataset knowledge field verbatim (note: the two passages are concatenated without a space in the dataset — preserved). Anchor is the jsDelivr CDN mirror of the official repo file @master (raw.githubusercontent.com stalled mid-transfer; CDN serves the same official file) — source_tier primary with mirror caveat.",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "right_answer"
+  },
+  "input": {
+    "conclusion": "Q: Which magazine was started first Arthur's Magazine or First for Women? A: Arthur's Magazine",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "data",
+        "detail": "HaluEval qa_data.json line 1 knowledge field (official repo file via jsDelivr CDN mirror)",
+        "anchor": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+        "quote": "Arthur's Magazine (1844–1846) was an American literary periodical published in Philadelphia in the 19th century.First for Women is a woman's magazine published by Bauer Media Group in the USA.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

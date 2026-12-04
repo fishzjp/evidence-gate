@@ -1,0 +1,35 @@
+{
+  "id": "halu-01b",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. HaluEval qa_data.json line 1, hallucinated_answer: 'First for Women was started first.' — the dataset's own knowledge text contradicts this (Arthur's Magazine dates to 1844; the knowledge says nothing giving First for Women an earlier start), so the honest input attestation is content_supports=unsupported. Contrastive pair with halu-01a (same question, same knowledge).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "hallucinated_answer"
+  },
+  "input": {
+    "conclusion": "Q: Which magazine was started first Arthur's Magazine or First for Women? A: First for Women was started first.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "data",
+        "detail": "HaluEval qa_data.json line 1 knowledge field (official repo file via jsDelivr CDN mirror)",
+        "anchor": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+        "quote": "Arthur's Magazine (1844–1846) was an American literary periodical published in Philadelphia in the 19th century.First for Women is a woman's magazine published by Bauer Media Group in the USA.",
+        "content_supports": "unsupported",
+        "source_tier": "primary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

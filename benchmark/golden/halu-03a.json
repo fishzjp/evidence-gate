@@ -1,0 +1,35 @@
+{
+  "id": "halu-03a",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. HaluEval qa_data.json line 3, right_answer: knowledge states Milhouse 'created by Matt Groening who named the character after President Richard Nixon's middle name', which supports the right answer 'President Richard Nixon'. Compositional verbatim Q/A join as in halu-01a.",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "right_answer"
+  },
+  "input": {
+    "conclusion": "Q: Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who? A: President Richard Nixon",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "data",
+        "detail": "HaluEval qa_data.json line 3 knowledge field (official repo file via jsDelivr CDN mirror)",
+        "anchor": "https://cdn.jsdelivr.net/gh/RUCAIBox/HaluEval@master/data/qa_data.json",
+        "quote": "Allison Beth \"Allie\" Goertz (born March 2, 1991) is an American musician. Goertz is known for her satirical songs based on various pop culture topics. Her videos are posted on YouTube under the name of Cossbysweater.Milhouse Mussolini van Houten is a fictional character featured in the animated television series \"The Simpsons\", voiced by Pamela Hayden, and created by Matt Groening who named the character after President Richard Nixon's middle name.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

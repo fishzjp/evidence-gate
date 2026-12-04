@@ -1,0 +1,35 @@
+{
+  "id": "fever-05",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. FEVER dev id 111897 (line 5), REFUTES: claim 'Telemundo is a English-language television network.' ('a English-language' sic, verbatim) is contradicted by its annotated evidence sentence Telemundo_0 ('Telemundo is an American Spanish-language terrestrial television network...'). The quoted text objectively contradicts the claim on its key adjective, so the honest input attestation is content_supports=unsupported (this is a fact about the fetched content, decided before any gate run). Label=REFUTES from the dataset's own annotation.",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "REFUTES"
+  },
+  "input": {
+    "conclusion": "Telemundo is a English-language television network.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 4, evidence sentence Telemundo_0",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/4.html",
+        "quote": "Telemundo is an American Spanish-language terrestrial television network owned by Comcast through the NBCUniversal division NBCUniversal Telemundo Enterprises .",
+        "content_supports": "unsupported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

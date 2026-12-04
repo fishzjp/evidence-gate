@@ -1,0 +1,35 @@
+{
+  "id": "fever-01",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 from the dataset's own label, before any gate run. FEVER shared-task dev id 137334 (line 3), label SUPPORTS: claim 'Fox 2000 Pictures released the film Soul Food.' is supported by the annotated evidence sentence (Soul_Food_-LRB-film-RRB-_0), text retrieved from the official fever.ai dataset viewer (HTTP 200). Evidence quote is FEVER-tokenized wiki text verbatim (spacing as in dataset). Anchor is the viewer URL the sentence was actually read from; the en.wikipedia.org URL is title-derived and NOT fetched so it is not used as an anchor. source_date=dataset retrieval date (original dataset is FEVER 2018; exact file release date not re-verified).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "SUPPORTS"
+  },
+  "input": {
+    "conclusion": "Fox 2000 Pictures released the film Soul Food.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 2, evidence sentence Soul_Food_-LRB-film-RRB-_0",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/2.html",
+        "quote": "Soul Food is a 1997 American comedy-drama film produced by Kenneth \" Babyface \" Edmonds , Tracey Edmonds and Robert Teitel and released by Fox 2000 Pictures .",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

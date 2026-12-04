@@ -1,0 +1,42 @@
+{
+  "id": "np-10",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Natural positive, batch B fact 10; externally true. STRENGTH DOWNGRADED from the sourcing agent's 'judged' to 'possibly': no official primary is reachable (kubernetes.io 2015 post and cncf.io guesses all 404, recorded), so the only independent line is a same-day TechCrunch article (secondary journalism) plus an HN AGGREGATOR record (never independent) — a single third-party line maps to possibly, consistent with the corpus's single-source mapping used for facts 12/13. Quote is the verbatim page title; body fragments verbatim-confirmed during fetch ('hit version 1.0 today', 'is donating it to a newly formed foundation — the Cloud Native Computing Foundation (CNCF)') are recorded in NATURAL_POSITIVES_B.md notes, not upgraded into the quote field. HN-linked CoreOS blog now 301s to openshift.com with content removed — unverifiable, recorded. Expectation derives from external truth, not engine behavior.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://techcrunch.com/2015/07/21/as-kubernetes-hits-1-0-google-donates-technology-to-newly-formed-cloud-native-computing-foundation-with-ibm-intel-twitter-and-others/",
+    "source_date": "2015-07-21",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "Kubernetes 1.0 was released on July 21, 2015, and Google donated Kubernetes to the newly formed Cloud Native Computing Foundation.",
+    "type": "FACT",
+    "claimed_strength": "possibly",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "TechCrunch same-day article 2015-07-21 (techcrunch.com, secondary journalism — official kubernetes.io/cncf.io posts unreachable, recorded in NATURAL_POSITIVES_B.md); verbatim page title",
+        "anchor": "https://techcrunch.com/2015/07/21/as-kubernetes-hits-1-0-google-donates-technology-to-newly-formed-cloud-native-computing-foundation-with-ibm-intel-twitter-and-others/",
+        "quote": "As Kubernetes Hits 1.0, Google Donates Technology To Newly Formed Cloud Native Computing Foundation",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      },
+      {
+        "kind": "observation",
+        "detail": "HN Algolia aggregator record 'CoreOS and Kubernetes 1.0' (2015-07-21T18:52:06Z); its linked CoreOS blog now 301s to openshift.com with the post removed — aggregator, never an independent line",
+        "anchor": "https://hn.algolia.com/api/v1/search?query=%22CoreOS%20and%20Kubernetes%201.0%22&tags=story",
+        "quote": "CoreOS and Kubernetes 1.0",
+        "content_supports": "supported",
+        "source_tier": "aggregator"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

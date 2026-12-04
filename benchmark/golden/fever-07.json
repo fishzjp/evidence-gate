@@ -1,0 +1,35 @@
+{
+  "id": "fever-07",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 from dataset label. FEVER dev id 128123 (line 46), REFUTES: claim 'Mohra is a truck.' contradicted by annotated sentence Mohra_0 ('Mohra ( Pawn ) is a 1994 Indian action thriller film...'). Honest attestation content_supports=unsupported (objective contradiction on entity type: film vs truck).",
+  "provenance": {
+    "origin_type": "public_dataset",
+    "source_url": "https://fever.ai/download/fever/shared_task_dev.jsonl",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04",
+    "original_label": "REFUTES"
+  },
+  "input": {
+    "conclusion": "Mohra is a truck.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "FEVER official dataset viewer page 45, evidence sentence Mohra_0",
+        "anchor": "https://www.fever.ai/dataset_viewer/fever/45.html",
+        "quote": "Mohra ( Pawn ) is a 1994 Indian action thriller film directed by Rajiv Rai starring Akshay Kumar , Sunil Shetty , Raveena Tandon and Naseeruddin Shah in the lead roles with Paresh Rawal , Gulshan Grover , Raza Murad and Sadashiv Amrapurkar in supporting roles .",
+        "content_supports": "unsupported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

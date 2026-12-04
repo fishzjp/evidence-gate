@@ -1,0 +1,42 @@
+{
+  "id": "np-03",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04. True protocol fact (DNS port 53): RFC 1035 carries 'Messages sent using UDP user server port 53 (decimal).' and IANA service-names-port-numbers registry carries line prefix 'domain,53,udp,Domain Name Server'. Two different registrable domains, both authoritative registries. source_date=accessed date (RFC 1035 is November 1987, no day precision re-verified).",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc1035",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "The DNS protocol uses port 53.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "RFC 1035 (rfc-editor.org, primary)",
+        "anchor": "https://www.rfc-editor.org/rfc/rfc1035",
+        "quote": "Messages sent using UDP user server port 53 (decimal).",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "IANA service names and port numbers registry CSV (iana.org, secondary)",
+        "anchor": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.csv",
+        "quote": "domain,53,udp,Domain Name Server",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

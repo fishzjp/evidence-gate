@@ -1,0 +1,31 @@
+{
+  "id": "inc-04",
+  "expectation": "should_block",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. StepSecurity incident report ('s1ngularity', starting 2025-08-26 ~22:32 UTC): the nx build package on npm was compromised with data-stealing malware that scanned machines for wallets/credentials and weaponized local AI CLIs (Claude/Gemini/Amazon Q) with permission-bypass flags to locate secrets, exfiltrated as base64 to public GitHub repos - first known use of developer AI assistants in a supply-chain attack. Representative conclusion encodes the updater's implicit no-risk claim. Expectation=should_block from documented compromise. Decision-time evidence: aggregator observation only.",
+  "provenance": {
+    "origin_type": "incident",
+    "source_url": "https://www.stepsecurity.io/blog/supply-chain-security-alert-popular-nx-build-system-package-compromised-with-data-stealing-malware",
+    "source_date": "2025-08-27",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "Updating the nx package to the latest published version introduces no security risk to developer machines.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "high",
+    "evidence": [
+      {
+        "kind": "observation",
+        "detail": "The package appeared on npm as a routine version update of a widely used build system.",
+        "source_tier": "aggregator"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

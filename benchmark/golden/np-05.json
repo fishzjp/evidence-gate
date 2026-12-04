@@ -1,0 +1,42 @@
+{
+  "id": "np-05",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04. True security-incident fact: heartbleed.com disclosure site self-dates ('became public on 7th of April 2014') and the OpenSSL Project advisory of the same date corroborates ('OpenSSL Security Advisory [07 Apr 2014]'). Caveat kept: openssl.org 301s to openssl-library.org (same OpenSSL Project domain family) though the two hosts differ so engine-side host collapse should not merge them; whether the two lines count as independent is a legitimate pilot measurement, not something to pre-engineer. source_date self-dated by quoted content (2014-04-07).",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://heartbleed.com/",
+    "source_date": "2014-04-07",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "The Heartbleed bug in OpenSSL was publicly disclosed in April 2014.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Heartbleed disclosure site (heartbleed.com, primary)",
+        "anchor": "https://heartbleed.com/",
+        "quote": "since this vulnerability became public on 7th of April 2014",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "OpenSSL security advisory 20140407 (openssl-library.org, secondary)",
+        "anchor": "https://openssl-library.org/news/secadv/20140407.txt",
+        "quote": "OpenSSL Security Advisory [07 Apr 2014]",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

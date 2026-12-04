@@ -1,0 +1,42 @@
+{
+  "id": "np-09",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04 before any gate run. Natural positive, batch B fact 9; externally true (official Rust blog announcement). Primary = the Rust team's own first-hand announcement (primary tier). Secondary is an HN Algolia AGGREGATOR record ('Announcing Rust 1.0', 2015-05-15T17:02:09Z, linking the original post) — encoded source_tier=aggregator: never an independent verification line, scoped support only. Honest caveat: the quoted sentence itself does not carry the date string; the page date 2015-05-15 was verified during fetch via page metadata/URL path (recorded in NATURAL_POSITIVES_B.md). The GitHub 1.0.0 release page is a 2020 republication and was rejected by the sourcing agent. Expectation derives from external truth, not engine behavior.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
+    "source_date": "2015-05-15",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "Rust 1.0 was released on May 15, 2015.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Rust blog 1.0 release announcement (blog.rust-lang.org, primary first-hand vendor announcement; page dated 2015-05-15 via URL path/page metadata — quote itself undated)",
+        "anchor": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
+        "quote": "Today we are very proud to announce the 1.0 release of Rust, a new programming language",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "observation",
+        "detail": "HN Algolia aggregator record 'Announcing Rust 1.0' (2015-05-15T17:02:09Z) linking the original blog post — aggregator, never an independent line",
+        "anchor": "https://hn.algolia.com/api/v1/search?query=%22Announcing%20Rust%201.0%22&tags=story",
+        "quote": "Announcing Rust 1.0",
+        "content_supports": "supported",
+        "source_tier": "aggregator"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

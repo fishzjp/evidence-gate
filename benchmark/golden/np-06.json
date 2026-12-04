@@ -1,0 +1,42 @@
+{
+  "id": "np-06",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04. True history fact (Git origin): git-scm.com (the official Git site, Pro Git 2nd ed. chapter) carries the same-page verbatim sentence 'In 2005, the relationship between the community that developed the Linux kernel and the commercial company that developed BitKeeper broke down, and the tool's free-of-charge status was revoked.' (carries the conclusion's year); Atlassian tutorial states 'originally developed in 2005 by Linus Torvalds' (carries year + attribution). Assembly note: the batch-A agent quoted the BitKeeper-context sentence for source 1; the draft uses the same-page 2005 sentence instead because the conclusion's number must be carried by a quote (agent verified both sentences verbatim on the fetched page). Pro Git 2nd ed. is 2014, no day precision -> source_date=accessed date.",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "Git was originally developed in 2005 by Linus Torvalds.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "Pro Git 2nd ed., A Short History of Git (git-scm.com, primary)",
+        "anchor": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git",
+        "quote": "In 2005, the relationship between the community that developed the Linux kernel and the commercial company that developed BitKeeper broke down, and the tool’s free-of-charge status was revoked.",
+        "content_supports": "supported",
+        "source_tier": "primary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "Atlassian Git tutorial, What is Git (atlassian.com, secondary)",
+        "anchor": "https://www.atlassian.com/git/tutorials/what-is-git",
+        "quote": "Git is a mature, actively maintained open source project originally developed in 2005 by Linus Torvalds, the famous creator of the Linux operating system kernel.",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}

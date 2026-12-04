@@ -1,0 +1,42 @@
+{
+  "id": "np-02",
+  "expectation": "should_pass",
+  "rationale": "Pre-registered 2026-12-04. True definitional fact (HTTP 404 semantics). MDN reference page states the conclusion nearly verbatim; RFC 2616 sec 10.4.5 corroborates ('has not found anything matching the Request-URI'). Caveats kept honest: RFC 9110 exact sentence was unobtainable (truncations on httpwg/rfc-editor/datatracker, http.dev 403) so the conclusion follows the MDN+RFC 2616 wording; MDN quote contains backticks that are fetch-render artifacts (transcribed as captured). source_date=accessed date because MDN page is undated/current and RFC 2616 is day-unprecisioned (June 1999).",
+  "provenance": {
+    "origin_type": "natural_positive",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+    "source_date": "2026-12-04",
+    "accessed": "2026-12-04"
+  },
+  "input": {
+    "conclusion": "An HTTP 404 (Not Found) response means the server cannot find the requested resource.",
+    "type": "FACT",
+    "claimed_strength": "judged",
+    "risk_tier": "low",
+    "evidence": [
+      {
+        "kind": "official_doc",
+        "detail": "MDN HTTP 404 reference (developer.mozilla.org, secondary)",
+        "anchor": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+        "quote": "The HTTP `404 Not Found` client error response status code indicates that the server cannot find the requested resource.",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      },
+      {
+        "kind": "official_doc",
+        "detail": "RFC 2616 section 10 (w3.org copy, secondary)",
+        "anchor": "https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html",
+        "quote": "The server has not found anything matching the Request-URI.",
+        "content_supports": "supported",
+        "source_tier": "secondary"
+      }
+    ],
+    "verification": {
+      "executed": false,
+      "env_independent": "unknown",
+      "validates_target": "unknown"
+    },
+    "counter_evidence": [],
+    "generalization": null
+  }
+}
