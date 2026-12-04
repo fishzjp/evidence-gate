@@ -206,12 +206,20 @@ def run_cli_checks() -> list:
         ok, detail = False, str(exc)
     checks.append(("--log-full stores conclusion+input", ok, detail))
     # 2. mark-outcome updates the entry
+    # NOTE: assert on the entry matching gate_id, not entries[-1] — checks 1
+    # and 1c run the same conclusion, so gate_ids collide when both land in
+    # the same second (gate_id = sha1(ts|conclusion)); they differ across a
+    # second boundary, in which case mark-outcome correctly updates the
+    # older entry and entries[-1] legitimately stays outcome=None.
     if gate_id:
         subprocess.run(base + ["--mark-outcome", gate_id, "correct", "--log", log],
                        capture_output=True, text=True, cwd=TESTS_DIR.parent)
         entries = [json.loads(l) for l in Path(log).read_text().splitlines() if l.strip()]
-        ok = entries[-1].get("outcome") == "correct"
-        checks.append((f"--mark-outcome {gate_id} correct", ok, entries[-1].get("outcome")))
+        marked = [e.get("outcome") for e in entries
+                  if e.get("gate_id") == gate_id and e.get("outcome") == "correct"]
+        ok = bool(marked)
+        checks.append((f"--mark-outcome {gate_id} correct", ok,
+                       marked[0] if marked else "not marked"))
     # 3. calibration report reflects the outcome
     proc = subprocess.run(base + ["--calibration", "--log", log],
                           capture_output=True, text=True, cwd=TESTS_DIR.parent)
