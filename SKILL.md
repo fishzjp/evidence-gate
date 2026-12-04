@@ -126,9 +126,7 @@ Write the JSON to a temp file (or stdin), then run:
 python3 scripts/gate_check.py gate-input.json     # human-readable
 ... | python3 scripts/gate_check.py --json -      # machine-readable
 ... | python3 scripts/gate_check.py --json --gate-point pre-action -
-... | python3 scripts/gate_check.py --offline -   # never fetch URL anchors:
-                                                  # unfetchable URLs take the
-                                                  # attested/unresolved path
+... | python3 scripts/gate_check.py --offline -   # never fetch URL anchors
                                                   # (deterministic, CI-safe)
 ```
 
@@ -166,83 +164,26 @@ python3 scripts/gate_check.py gate-input.json     # human-readable
 }
 ```
 
-Field rules (the script enforces these — fill them honestly the first time):
+Field digest (the script enforces all of these — **read the full per-field
+rules in `references/gate-input-schema.md` before your first gate run**):
 
-- `type` — FACT (needs a source) / INFERENCE (needs a logic chain) /
-  HYPOTHESIS (must be labeled as such) / RECOMMENDATION (needs stated basis
-  and conditions) / EXPERIMENT_RESULT (needs actual execution).
-- `claimed_strength` — what your draft wording actually asserts:
-  `hypothesis | possibly | likely | judged | verified | cross_verified`.
-  The script auto-escalates to `absolute` if the conclusion text contains
-  absolute wording — claim "judged" all you like, “全部/100%” will be caught.
-- `evidence[].kind` — direct: `official_doc, source_code, config, data, log,
-  test_result, sample`; indirect: `observation, time_correlation, memory,
-  assumption, anecdote`. `memory` and `assumption` are NOT evidence (L0).
-- `evidence[].anchor` + `quote` — the three-stage check for direct evidence.
-  For a local file the script opens it and verifies your quote actually
-  appears in it; a missing/contradicted quote downgrades the item direct→
-  indirect. **The quote must also carry the conclusion's numbers**: a
-  conclusion claiming "30 秒" whose quotes all say "60 seconds" trips
-  MISLEADING_QUOTE — the citation exists but does not support the claim.
-  `content_supports: supported|unsupported|partial` is your attestation that
-  you read the content AND it supports the claim — writing `unsupported`
-  auto-injects contradicting counter-evidence. An anchor you never resolved
-  is not an anchor.
-- `evidence[].group` — independence group. Two items from the same tool/run/
-  repo are one group. **The script additionally collapses lines that share a
-  URL host, near-identical quotes (Jaccard ≥ 0.7), a declared group, or cite
-  each other's anchors** — syndicated reposts are one source, not N
-  (CORRELATED_EVIDENCE; 100 reposts of one wire story = 1 line). Two items
-  genuinely independent on the same host may attest
-  `same_host_independent: true` on both.
-- `evidence[].as_of` / top-level `claim_time` — provenance dates. Evidence
-  valid `until` a date before the claim, or a recency-marked "当前/最新"
-  claim resting on evidence older than `freshness_days` (default 365), is
-  demoted to indirect (TEMPORAL_STALE / TEMPORAL_SUPERSEDED). Historical
-  claims with `claim_time` are judged against period evidence — old ≠ wrong.
-- `evidence[].source_tier` — `primary | secondary | aggregator | unknown`.
-  Aggregators/repost mills support a scoped "据转载报道" claim at L2 but never
-  count as an independent verification line.
-- `evidence[].verified_by` — `"self" | "tool:NAME" | "agent:ID"`: who
-  mechanically verified this line. A `tool:` attribution counts as a
-  heterogeneous hard channel (deterministic tools share no LLM prior).
-- `generator` + `independent_checks[]` — for high/extreme verified claims,
-  the generator's family and each independent check's `by` model are
-  compared: a same-family check is flagged SAME_MODEL_VERIFIER and does NOT
-  satisfy cross-family verification. Valid heterogeneous checks:
-  cross-family model agreeing in `context: isolated`, or tool-verified lines.
-- `claim_class` + `verification.channel` — `code_behavior | config | data |
-  math` claims asserted at `verified`+ require a mechanical channel
-  (`execution | test | assertion | formal_proof | statistical`); reasoning/
-  reading is voided as a verification channel (CHANNEL_MISMATCH → REJECT).
-- `verification` — `executed` only if you actually ran something;
-  `env_independent: false` when the environment could be contaminated
-  (golden patch baked in, cache shared with dev, etc.); `validates_target:
-  false/unknown` when tests pass but you haven't confirmed they cover the
-  claimed problem.
-- `counter_evidence[].status` — `unaddressed | explained | refuted`.
-  `contradicts: true` for direct contradictions (a counter-example, an
-  official doc saying otherwise).
-- `counter_search_context` — `isolated` (falsifiers derived before
-  re-examining support, searched in a fresh context) or `same` (searched
-  where the conclusion was already in view). Strong claims (cross_verified,
-  absolutes) or empty counters with high/extreme risk REQUIRE isolated
-  search; `same` → VERIFY_REQUIRED.
-- `evidence_obtainable` + `unobtainable_reason` — `yes | no | unknown`.
-  `no` means the evidence needed to settle the claim does not exist or is
-  not accessible (closed system, unreproducible event, data you cannot
-  touch). Then the decision is ABSTAIN, not a hedged guess — and record WHY
-  it is unobtainable: `no_access | nonexistent | unreproducible |
-  undecidable`, so refusals are auditable and classifiable, not a shrug.
-- `generalization` — set it whenever you infer from a sample to a population.
-
-**Fill the input as a skeptical reviewer would, not as the claim's author.**
-The script mechanically verifies what it can (quote-in-file, absolute-wording
-scan, works-claims, strength arithmetic) and turns the rest into explicit,
-reviewable attestation — but you can still write a fabricated quote for a
-real file you never opened, or `content_supports: supported` without reading.
-The gate's value is that the lie becomes explicit and auditable, and the
-calibration loop catches systematically over-optimistic attestation later.
+- `type` / `claimed_strength` — the script auto-escalates strength from the
+  conclusion TEXT (绝对化措辞 → absolute), not from your field.
+- `evidence[]` — direct kinds need `anchor` + `quote` (+ `content_supports`);
+  the quote must exist in the source AND carry the conclusion's numbers.
+  `memory`/`assumption` are not evidence. Independence is computed: same
+  group / same host / near-identical quotes / citation chains collapse into
+  one line (`group`, `source_tier`, `as_of`/`until` per item).
+- `verification` — `executed` only if you actually ran something; machine-
+  checkable claim classes require mechanical channels.
+- `independent_checks[]` — cross-family isolated checks only; same-family
+  and unknown-family checks don't count toward cross_verified.
+- `counter_evidence[]` + `counter_search_context` — the field must exist
+  (empty-by-diligence is fine, empty-by-omission is not); strong claims
+  require `isolated` search context.
+- `evidence_obtainable: "no"` → ABSTAIN with `unobtainable_reason`
+  (`no_access | nonexistent | unreproducible | undecidable`).
+- `generalization` — required whenever you infer from sample to population.
 
 ## When actual verification (execution) is required
 
@@ -294,42 +235,15 @@ Exit codes (script): 0 pass · 10 verify-required · 15 abstain · 20 reject · 
 
 ## Reading the output
 
-Human-readable mode prints one structured block; `--json` prints the same
-fields as an object:
-
-```
-Evidence Gate Result
-  Conclusion: / Type: / Claimed strength (+risk)
-  Evidence Level: L0–L4        (claim requires L?; independent lines: N
-                               — AFTER same-origin collapse)
-  Evidence:                    per item, with the anchor three-stage verdict:
-                               [direct·mech✓] quote verified in anchor
-                               [direct·attested] content attested (logged)
-                               [direct·trace-only] anchor not checkable here
-                               [indirect*] downgraded (no anchor / quote absent
-                               / temporally stale / misleading figure)
-  Findings:                    ABSOLUTE_WORDING, FAKE_VERIFICATION,
-                               SAMPLE_TO_POPULATION, ANCHOR_QUOTE_MISSING,
-                               MISLEADING_QUOTE, CORRELATED_EVIDENCE,
-                               TEMPORAL_STALE, SAME_MODEL_VERIFIER,
-                               ATTESTED_ONLY_LINES, CHANNEL_MISMATCH, ...
-  Decision: (exit code)        ← the verdict you must obey
-  Reason:                      why — includes every finding
-  Allowed wording:             the ceiling for this evidence level
-  Calibration:                 levels are ordinal, not probabilities
-  Mandatory caveats:           must appear in your output (CAVEAT decisions)
-  Required actions:            what unblocks the claim (VERIFY decisions)
-  Verifier:                    who decided (protocol/version, channel,
-                               cross-family status)
-  Unobtainable:                why, when ABSTAIN (no_access/nonexistent/...)
-```
-
-The full per-line **ledger** (anchor, channel, source tier, as_of,
-collapsed_with) is in `--json` output under `ledger` — the replayable audit
-trail.
-
 The two lines that change your behavior are **Decision** and **Allowed
-wording**; Findings is the review trail; Required actions is your TODO.
+wording**; Findings is the review trail (ABSOLUTE_WORDING,
+FAKE_VERIFICATION, MISLEADING_QUOTE, CORRELATED_EVIDENCE, TEMPORAL_STALE,
+SAME_MODEL_VERIFIER, CHANNEL_MISMATCH, ...); Required actions is your TODO;
+Mandatory caveats must appear verbatim in spirit in your output. The full
+anatomy of the human-readable block and the `--json` fields is in
+`references/gate-input-schema.md`; the per-line **ledger** (anchor, channel,
+source tier, as_of, collapsed_with) lives in the `--json` `ledger` field —
+the replayable audit trail.
 
 ## Combining with other skills
 
@@ -346,80 +260,47 @@ wording**; Findings is the review trail; Required actions is your TODO.
 ## Audit log and calibration
 
 Every gate run is appended (JSONL) to `.evidence-gate-log.jsonl` in the
-project root unless `--no-log`. Each entry has a `gate_id`, the decision,
-and the evidence level. Later you learn whether the conclusion was actually
-right, and feed it back:
+project root unless `--no-log`, with a `gate_id`, the decision, and the
+evidence level. Close the loop once you learn whether the conclusion was
+actually right:
 
 ```bash
-python3 scripts/gate_check.py --mark-outcome <gate_id> correct|incorrect|unknown  # close the loop
-python3 scripts/gate_check.py --calibration                             # per-level accuracy table
+python3 scripts/gate_check.py --mark-outcome <gate_id> correct|incorrect|unknown
+python3 scripts/gate_check.py --calibration   # per-level accuracy + Wilson CI
 ```
 
-Use `--calibration` periodically. Self-reported evidence levels are ordinal
-(L2 > L1) but their absolute mapping to "actually right" is untrustworthy
-until measured — if L3 conclusions turn out right only 60% of the time, the
-fix is to stop saying 已验证 at L3, and the table is the thing that tells
-you. v3 calibration adds Wilson confidence intervals, monotonicity checks,
-a risk-coverage curve, abstention precision/recall, and per-finding error
-attribution; with ≥10 marked outcomes per level it can emit calibrated
-wording caps (`--emit-overrides` → `.evidence-gate-calibration.json`), which
-the gate then enforces automatically. Levels are ordinal and calibration
-comes only from measured outcomes — never treat L-numbers as probabilities.
-Use `--log <path>` to keep per-project logs separate.
+Use `--calibration` periodically: levels are ordinal (L2 > L1) but their
+absolute mapping to "actually right" is untrustworthy until measured — if
+L3 conclusions turn out right only 60% of the time, stop saying 已验证 at
+L3; the table is what tells you. v3 adds monotonicity checks, a
+risk-coverage curve, abstention P/R, per-finding error attribution, and —
+at ≥10 marked outcomes per level — calibrated wording caps
+(`--emit-overrides` → `.evidence-gate-calibration.json`) that the gate then
+enforces automatically. Never treat L-numbers as probabilities.
 
 ## Fake verification — the six classics + five v3 classes
 
-These pass casual review; the gate is built to catch them
-(details: `references/failure-patterns.md`):
+These pass casual review; the gate is built to catch them (one line each
+here; mechanisms, countermeasures, and the A/B evidence live in
+`references/failure-patterns.md`):
 
-1. **Reasoning as verification** — "I analyzed the code, it will work" ≠
-   "verified". Analysis is L2 at best. `verified` requires `executed: true`.
-2. **Test-passed as problem-solved** — tests pass but never covered the bug?
-   `validates_target` must be `false`/`unknown`. Reproduce first, then fix.
-3. **Contaminated environment** — golden patch/reference fix baked into the
-   image, shared caches, "fixed" data — results from it count as nothing:
-   `env_independent: false`.
-4. **Sample as population** — 100 checked rows say nothing certifying
-   1,000,000. Use the `generalization` field; without statistical basis the
-   universal claim is REJECTed.
-5. **Citation as support** — a real link that exists is not the same as a
-   link that supports the claim. In real agent citations roughly half don't
-   support what they're attached to. The anchor/quote/content_supports
-   three-stage check exists for exactly this; a quote that isn't in the file
-   downgrades the evidence. And a sibling failure: **verification gaming** —
-   choosing the cheapest thing that passes (trivial tests, a check you know
-   will succeed) instead of the check the claim needs. Verify what would
-   FALSIFY the claim, not what would decorate it.
-6. **One-sided evidence search (same-context trap)** — hunting only for
-   support, or searching for disproof while the conclusion sits in your
-   context. Agreement bias survives extra compute; strong claims need the
-   isolated two-step counter-search (`counter_search_context: "isolated"`).
+| # | Pattern | Detection |
+|---|---------|-----------|
+| 1 | Reasoning as verification ("I analyzed it, it works") | `verified` without valid execution → FAKE_VERIFICATION |
+| 2 | Test-passed as problem-solved (tests never covered the bug) | `validates_target` unknown/false voids execution |
+| 3 | Contaminated environment (golden patch, shared cache) | `env_independent: false` → results count as nothing |
+| 4 | Sample as population (100 rows certify 1M) | SAMPLE_TO_POPULATION without statistical basis → REJECT |
+| 5 | Citation as support (link exists ≠ link supports) + verification gaming (cheapest passing check) | anchor three-stage check; quote must exist AND carry the claim's figures |
+| 6 | One-sided search (same-context counter-search) | agreement bias survives compute; strong claims need `counter_search_context: "isolated"` |
+| 7 | Misleading quote (real quote, wrong numbers: doc says 60s, conclusion 30s) | MISLEADING_QUOTE numeric consistency (normalized, unit-converted) |
+| 8 | Correlated "independent" sources (one wire story, 100 reposts) | CORRELATED_EVIDENCE collapse: host / Jaccard ≥ 0.7 / group / citation chains |
+| 9 | Stale evidence for "current" claims (2024 snapshot → 当前) | TEMPORAL_STALE / SUPERSEDED / FUTURE_DATED / ANACHRONISTIC; `claim_time` pins history |
+| 10 | Self-family "independent check" (glm verifying glm) | SAME_MODEL_VERIFIER: cross-family model or named tool, or no L4 |
+| 11 | Channel mismatch (code "verified" by reading) + attested-only L4 | CHANNEL_MISMATCH → REJECT; ≥2 unmechanically-checked lines cap at L3 (ATTESTED_ONLY_LINES) |
 
-The v3 upgrade adds five classes that defeated the v2 gate in A/B testing
-(all six adversarial attacks passed v2 at 100%; v3 blocks all with zero
-false rejects; reproducible via `benchmark/run_ab.py`):
-
-7. **Misleading quote** — the quote is real, the anchor is real, but the
-   numbers disagree: conclusion says 30s, quote says 60s. Existence of the
-   citation is checked against what it actually carries (MISLEADING_QUOTE).
-8. **Correlated "independent" sources** — two articles, same host: one wire
-   story reposted. Independence is computed, not asserted — same-host /
-   near-duplicate-quote / shared-group lines collapse before counting
-   (CORRELATED_EVIDENCE).
-9. **Stale evidence for current claims** — a 2024 snapshot supporting
-   "当前版本…" is demoted; historical claims pinned with `claim_time` pass on
-   the same snapshot. Old is not wrong — but it is not *current* either
-   (TEMPORAL_STALE / TEMPORAL_SUPERSEDED).
-10. **Self-family "independent check"** — glm verifying glm. Same-family
-   agreement is correlated failure (models share priors and errors: 60%
-   same-error agreement in ICML25 measurements); cross-family model or
-   deterministic tool, or no L4 (SAME_MODEL_VERIFIER).
-11. **Channel mismatch** — "verified" code behavior reached by reading and
-    reasoning about the code. Machine-checkable claims need machine channels;
-    prose about code is argument, not verification (CHANNEL_MISMATCH →
-    REJECT). Plus its quiet sibling: **attested-only L4** — every URL
-    "supports" and nobody fetched anything; ≥2 attested lines without one
-    mechanical check cap at L3 (ATTESTED_ONLY_LINES).
+All six adversarial attacks (7–11 + honest counterparts) passed v2 at 100%;
+v3 blocks all with zero false rejects — reproducible via
+`benchmark/run_ab.py`.
 
 ## Rationalizations — all rejected
 
@@ -449,6 +330,8 @@ list is empty because you didn't look.
 
 ## References (read on demand)
 
+- `references/gate-input-schema.md` — full per-field input rules, CLI flags,
+  output anatomy (progressive disclosure of the "Gate input" digest above).
 - `references/evidence-levels.md` — full L0–L4 definitions (v3: L4 needs
   post-collapse independence + a hard channel), wording rules, worked
   level-assessment examples.
