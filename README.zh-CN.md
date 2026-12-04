@@ -350,6 +350,7 @@ python3 scripts/gate_check.py --calibration --emit-overrides  # 校准→强制�
 python3 tests/run_tests.py --report     # 26 个回归用例（含改写不变性）+ 3 个 CLI 子测试
 python3 benchmark/run_benchmark.py      # 33 条真值语料（FAR/FRR 门禁）
 python3 benchmark/run_ab.py             # v2 vs v3 A/B 对照（升级效果实测）
+python3 benchmark/run_golden.py --report  # 40 条独立黄金试点（仅报告）
 python3 tests/validate_skill.py         # SKILL.md 结构与引用完整性
 ```
 
@@ -387,6 +388,24 @@ v3 字段（`verified_by: "tool:..."` 及 detail 点名工具），使其诚实�
 原始输入上 v3 判 VERIFY_REQUIRED（工具线不可见，从严），标签不变。
 需要说明的局限：语料由维护者构造，存在构造者
 偏差；并且它测的是闸门判定器本身，而不是端到端的 Agent 表现。
+
+**独立黄金试点（闸门级，外部溯源）。** 另有一套 40 条的独立语料
+[benchmark/golden/](benchmark/golden/)——8 条真实 AI 事故重建、16 条公开
+数据集条目（FEVER / HaluEval）、16 条自然为真的公开事实——每条都带外部
+溯源，标签在任何运行之前预先登记。冻结之前，一位只读公开决策规则、对
+标签与引擎内部全盲的独立标注员，精确复现了 24/16 的通过/拦截划分。首次
+盲跑（[结果](benchmark/GOLDEN-RESULTS.md)；仅报告——该评测刻意**不**作为
+CI 门禁，黄金集永不作为调参输入）：
+
+| 指标 | 结果 | Wilson 95% CI |
+|------|------|---------------|
+| Accuracy | 40/40 (100%) | [91.2%, 100.0%] |
+| FAR（应拦截，被放行） | 0/16 (0%) | [0.0%, 19.4%] |
+| FRR（应通过，被拦截） | 0/24 (0%) | [0.0%, 13.8%] |
+
+诚实边界：这是试点规模——n=40 下置信区间很宽，点估计请按此理解。语料由
+维护者暂存（构造者重叠——独立标注环节能缓解但不能消除），且与其他基准
+一样，它测的是闸门判定器本身，而不是端到端的 Agent 表现。
 
 **未测量：Agent 级对比。** baseline agent 与 agent+gate 的端到端对比
 （Accuracy / Hallucination Rate / FAR / FRR / Cost / Latency）协议已定义、
@@ -472,7 +491,7 @@ evidence-gate/
 ├── scripts/gate_check.py # 确定性判定器（零依赖 Python）
 ├── references/           # 等级定义 / 输入字段规则 / 判定矩阵 / 失效模式 / 风险分级
 ├── examples/             # 十四个带真实输出的示例
-├── benchmark/            # 真值语料（core+adversarial）+ 运行器 + A/B 对照
+├── benchmark/            # 真值语料（core+adversarial）+ 黄金试点语料（独立）+ 运行器 + A/B 对照
 │   └── legacy/           # v2.0.0 判定器快照（A/B 基线）
 ├── tests/                # 回归用例（含改写不变性）+ 单元测试 + skill 校验
 ├── INTEGRATIONS.md       # Hook / guardrail 配方：Claude Code Stop+PreToolUse、Agents SDK

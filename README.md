@@ -409,6 +409,7 @@ Development and regression:
 python3 tests/run_tests.py --report     # 26 regression cases (incl. paraphrase-invariance) + 3 CLI subtests
 python3 benchmark/run_benchmark.py      # 33-case ground-truth corpus (FAR/FRR gate)
 python3 benchmark/run_ab.py             # v2 vs v3 A/B (measured upgrade effect)
+python3 benchmark/run_golden.py --report  # 40-entry independent golden pilot (reporting-only)
 python3 tests/validate_skill.py         # SKILL.md structure and reference integrity
 ```
 
@@ -453,6 +454,29 @@ VERIFY_REQUIRED (tool line invisible — the strict direction), label
 unchanged. Known limitation: the corpus was constructed by the maintainer
 (constructor bias), and it measures the gate adjudicator itself, not
 end-to-end agent behavior.
+
+**Independent golden pilot (gate-level, external provenance).** A separate
+40-entry corpus in [benchmark/golden/](benchmark/golden/) — 8 real AI-incident
+reconstructions, 16 entries from public datasets (FEVER / HaluEval), 16
+naturally-true public facts — every entry with external provenance and a
+label pre-registered before any run. Before the freeze, an independent
+labeler that read only the published decision rules (blind to the labels
+and to the engine internals) reproduced the 24/16 pass/block split exactly.
+First blind run ([results](benchmark/GOLDEN-RESULTS.md); reporting-only —
+this evaluation is deliberately **not** a CI gate and the golden set is
+never a tuning input):
+
+| Metric | Result | Wilson 95% CI |
+|--------|--------|---------------|
+| Accuracy | 40/40 (100%) | [91.2%, 100.0%] |
+| FAR (should-block, passed) | 0/16 (0%) | [0.0%, 19.4%] |
+| FRR (should-pass, blocked) | 0/24 (0%) | [0.0%, 13.8%] |
+
+Honest boundary: pilot scale — at n=40 these CIs are wide, so treat the
+point estimates accordingly. The corpus was staged by the maintainer
+(constructor overlap — mitigated, but not removed, by the independent
+labeling step), and like everything else here it measures the gate
+adjudicator, not end-to-end agent behavior.
 
 **Not yet measured: agent-level comparison.** The end-to-end protocol
 (baseline agent vs agent+gate on Accuracy / Hallucination Rate / FAR / FRR
@@ -565,7 +589,7 @@ evidence-gate/
 ├── scripts/gate_check.py # Deterministic adjudicator (zero-dependency Python)
 ├── references/           # Level definitions / input schema / decision matrix / failure patterns / risk tiers
 ├── examples/             # Fourteen worked examples with real outputs
-├── benchmark/            # Ground-truth corpus (core+adversarial) + runner + A/B harness
+├── benchmark/            # Ground-truth corpus (core+adversarial) + golden pilot (independent) + runner + A/B harness
 │   └── legacy/           # v2.0.0 adjudicator snapshot (A/B baseline)
 ├── tests/                # Regression cases (incl. paraphrase-invariance) + unit tests + skill validation
 ├── INTEGRATIONS.md       # Hook / guardrail recipes: Claude Code Stop+PreToolUse, Agents SDK

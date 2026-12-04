@@ -35,17 +35,17 @@ this file's history. Last updated: **2026-12-04**.
 
 ## Next 30 days (target ≈ 2027-01-03)
 
-1. **Golden Dataset pilot — the credibility bottleneck.** 40 externally
-   provenanced entries (real incidents / public datasets / natural
-   positives), labeled before any run, evaluated blind, reported as-is with
-   Wilson 95% CIs in `benchmark/GOLDEN-RESULTS.md` — whatever the numbers
-   turn out to be. Protocol: reporting-only, never a CI gate, never a
-   tuning input.
+1. ~~**Golden Dataset pilot — the credibility bottleneck.**~~ **Done
+   2026-12-04** ([results](benchmark/GOLDEN-RESULTS.md)): 40 externally
+   provenanced entries frozen after an independent rules-only labeler
+   reproduced the pre-registered labels exactly; blind run accuracy 40/40
+   [91.2%,100%], FAR 0/16 [0%,19.4%], FRR 0/24 [0%,13.8%], zero findings.
+   Reporting-only held; the golden set is never a tuning input.
 2. **Security posture re-audit**: skills.sh Socket/Snyk status re-check
    after v3.0.1 (SSRF) and v3.1.0 (redacted logging); OpenSSF Scorecard +
    Best Practices badges.
-3. **Runbook for the agent-level evaluation** (below) so it can start
-   immediately after the golden pilot.
+3. ~~**Runbook for the agent-level evaluation**~~ Done — runbook drafted
+   (maintainer-internal doc); the pilot itself is the first Days 31–90 item.
 
 ## Days 31–90
 
