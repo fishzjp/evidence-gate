@@ -123,6 +123,12 @@ git clone https://github.com/fishzjp/evidence-gate.git && cd evidence-gate
 python3 scripts/gate_check.py --help
 ```
 
+**Harness-level enforcement.** Beyond the skill flow, Evidence Gate can be
+wired into Claude Code `Stop` / `PreToolUse` hooks (block stopping or
+publishing on a blocking decision) or used as an OpenAI Agents SDK
+guardrail — working, smoke-tested recipes in
+[INTEGRATIONS.md](INTEGRATIONS.md).
+
 ## Quick start
 
 One minute to a first adjudication. Create `gate-input.json` — the example
@@ -557,6 +563,7 @@ evidence-gate/
 ├── benchmark/            # Ground-truth corpus (core+adversarial) + runner + A/B harness
 │   └── legacy/           # v2.0.0 adjudicator snapshot (A/B baseline)
 ├── tests/                # Regression cases (incl. paraphrase-invariance) + unit tests + skill validation
+├── INTEGRATIONS.md       # Hook / guardrail recipes: Claude Code Stop+PreToolUse, Agents SDK
 └── .claude-plugin/       # Claude Code plugin manifests (marketplace + plugin)
 ```
 

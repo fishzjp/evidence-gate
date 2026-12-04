@@ -109,6 +109,11 @@ git clone https://github.com/fishzjp/evidence-gate.git && cd evidence-gate
 python3 scripts/gate_check.py --help
 ```
 
+**Harness 级强制。** 在 skill 流程之外，Evidence Gate 还可接入 Claude Code
+`Stop` / `PreToolUse` hook（拦截性决策时阻止收尾/发布动作），或作为
+OpenAI Agents SDK 的 guardrail 使用——可复现的配方见
+[INTEGRATIONS.md](INTEGRATIONS.md)。
+
 ## 快速开始
 
 一分钟完成第一次判定。先创建 `gate-input.json`。下面的例子引用的是仓库
@@ -466,6 +471,7 @@ evidence-gate/
 ├── benchmark/            # 真值语料（core+adversarial）+ 运行器 + A/B 对照
 │   └── legacy/           # v2.0.0 判定器快照（A/B 基线）
 ├── tests/                # 回归用例（含改写不变性）+ 单元测试 + skill 校验
+├── INTEGRATIONS.md       # Hook / guardrail 配方：Claude Code Stop+PreToolUse、Agents SDK
 └── .claude-plugin/       # Claude Code 插件清单（marketplace + plugin manifest）
 ```
 
