@@ -1,0 +1,48 @@
+# OpenSSF Scorecard — weekly supply-chain posture scan + results published
+# to the public Scorecard API (enables the scorecard badge).
+# Official recipe: https://github.com/ossf/scorecard-action#installation
+name: Scorecard supply-chain security
+
+on:
+  # Public results appear within ~24h of a successful run.
+  push:
+    branches: [main]
+  schedule:
+    # Weekly on Mondays 04:00 UTC (after the Monday RSI review can read it).
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    permissions:
+      # Needed to upload the results to code-scanning ( SARIF ).
+      security-events: write
+      # Needed to publish results to the OSSF scorecard REST API.
+      id-token: write
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run analysis
+        uses: ossf/scorecard-action@v2.4.2
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          # Publish so the public badge works; raw checks stay public too.
+          publish_results: true
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SARIF file
+          path: results.sarif
+          retention-days: 5
+      - name: Upload to code-scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
